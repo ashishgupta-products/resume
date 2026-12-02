@@ -864,8 +864,25 @@ ul {
   gap: 20px;
 }
 
+.certs-grid .edu-card {
+  display: flex;
+  flex-direction: column;
+}
+
 .certs-grid .edu-title {
   margin-bottom: 0;
+}
+
+.cert-card-link:hover,
+.cert-card-link:focus-visible {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.cert-card-cta {
+  padding-top: 16px;
 }
 
 .edu-card-top {

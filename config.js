@@ -13,5 +13,8 @@ window.PORTFOLIO_CONFIG = {
     araniCaseStudy: "https://drive.google.com/file/d/1lXAYggR0q7bi6FUvG-9lJzL6ZBWINHoB/view?usp=sharing",
     amazonMusicCaseStudy: "https://drive.google.com/open?id=1FvyPuprwcYcAhuSrJ4ycUCcOz_H9qbe0d5QLCY6gwnk",
     whatsappCaseStudy: "https://drive.google.com/open?id=183jJWbydeEcCdklYHCD58E2-7s5udq5o",
+    googleMarketingCert: "https://drive.google.com/file/d/1IvOwVoDgyEAO7SAKZv4lincFxOOlfSbw/view",
+    ahaCert: "https://www.linkedin.com/learning/certificates/46bff42dfd71f5b26278b6c30b7ce917ec09fc5812f44f8661054ede5ebbdfd0",
+    codingNinjasCert: "https://ninjasfiles.s3.amazonaws.com/certificate1730732a39eb609e938e1eb25cd5ec1f72de7f9.pdf",
   },
 };
