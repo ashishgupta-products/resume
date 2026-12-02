@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="11" fill="#780A0B"/>
+  <!-- Academic crest shield outline -->
+  <path d="M12 11.5H36V25.5C36 32.5 24 37.5 24 37.5C24 37.5 12 32.5 12 25.5V11.5Z" stroke="#FDE68A" stroke-width="1.8" fill="none"/>
+  <!-- Bold 'R' monogram -->
+  <path d="M19.5 30V17H25.2C27.9 17 29.5 18.4 29.5 20.8C29.5 22.6 28.5 23.9 26.8 24.4L30 30H26.9L24.1 24.8H22.2V30H19.5ZM22.2 22.5H24.9C26.1 22.5 26.8 21.9 26.8 20.8C26.8 19.7 26.1 19.2 24.9 19.2H22.2V22.5Z" fill="#FFFFFF"/>
+</svg>

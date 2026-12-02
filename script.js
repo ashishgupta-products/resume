@@ -1,88 +1,9 @@
 (() => {
   const config = window.PORTFOLIO_CONFIG || { email: "aashish.gupta.mails@gmail.com", links: {} };
-
+  const portfolioData = window.PORTFOLIO_DATA || { projects: {}, caseStudies: {} };
   const DETAIL_ITEMS = {
-    earnbyapps: {
-      eyebrow: "Live Web Product",
-      title: "EarnByApps.com",
-      linkKey: "earnByApps",
-      linkLabel: "Visit EarnByApps.com ↗",
-      summary:
-        "End-to-end reward and user engagement platform engineered with a focus on onboarding conversion, automated payout workflows, and reliable peak-traffic performance.",
-      highlights: [
-        "Designed and implemented end-to-end features like user onboarding and automated payout tracking to drive growth and retention.",
-        "Integrated third-party APIs to streamline reward distribution and real-time user activity monitoring.",
-        "Optimized database queries to improve platform response time during peak traffic periods.",
-      ],
-      capabilities: ["User Onboarding", "Automated Payouts", "Third-Party API Integration", "SQL & Query Optimization"],
-    },
-    ipopreipo: {
-      eyebrow: "Active Product Build",
-      title: "IPO & Pre-IPO Intelligence Platform",
-      linkKey: "ipopreipo",
-      linkLabel: "Open ipopreipo.vercel.app ↗",
-      summary:
-        "Real-time IPO intelligence platform consolidating broker research, market news, and regulatory filing extraction to support faster pre-IPO asset analysis.",
-      highlights: [
-        "Developing a real-time IPO intelligence platform with integrated broker research and news tracking.",
-        "Building financial tool specifications to simplify investor decision-making and pre-IPO asset analysis.",
-        "Implementing automated data extraction from regulatory filings for real-time valuation updates.",
-      ],
-      capabilities: ["Product Specifications", "FinTech Workflows", "Automated Data Extraction", "Real-Time Intelligence"],
-    },
-    grandtest: {
-      eyebrow: "Live Web Product",
-      title: "GrandTest — Mock Tests & Live Rankings",
-      linkKey: "grandtest",
-      linkLabel: "Open grandtestt.vercel.app ↗",
-      summary:
-        "Full-featured exam preparation and cohort testing platform covering 704 national and state exam portals, PDF/DOCX test authoring, and timed 1v1 peer challenges.",
-      highlights: [
-        "Built a realistic CBT simulator supporting 704 exam portals (NEET-PG, SSC CGL, IBPS PO, UPSC CSE, JEE Main, etc.) with authentic timers, question palettes, mark-for-review flags, and exact negative marking rules (+4/−1, +2/−0.50, +1/−0.33).",
-        "Created an educator workflow to import 200-question PDF or DOCX sheets with diagram paste support, automatic answer key checks, and shareable test codes.",
-        "Delivered instant percentile rankings with speed tie-breakers, server-side answer key protection until submission, auto-saved responses, and 5-question 1v1 drills.",
-      ],
-      capabilities: ["704 Exam Portals", "PDF/DOCX Ingestion", "CBT & Marking Engine", "Live Percentile Rankings", "1v1 Peer Drills"],
-    },
-    arani: {
-      eyebrow: "PM Case Study · 01",
-      title: "Arani Marketplace",
-      linkKey: "araniCaseStudy",
-      linkLabel: "Open Full Case Study ↗",
-      summary:
-        "A handmade marketplace product strategy grounded in end-to-end Product Lifecycle Management (PLM), user research, and low-fidelity wireframing.",
-      highlights: [
-        "Executed a full 6-phase Product Lifecycle Management (PLM) process including comprehensive user research.",
-        "Developed a user-centric handmade marketplace strategy supported by low-fidelity Figma prototypes.",
-      ],
-      capabilities: ["6-Phase PLM", "User Research", "Marketplace Strategy", "Figma Prototyping"],
-    },
-    "amazon-music": {
-      eyebrow: "PM Case Study · 02",
-      title: "Amazon Music Strategy",
-      linkKey: "amazonMusicCaseStudy",
-      linkLabel: "Open Full Case Study ↗",
-      summary:
-        "Product-Led Growth (PLG) strategy and roadmap focused on acquisition and retention levers within the Indian music streaming landscape.",
-      highlights: [
-        "Designed a Product-Led Growth (PLG) strategy and roadmap using in-depth market analysis.",
-        "Identified high-impact acquisition and retention levers tailored for the Indian music streaming market.",
-      ],
-      capabilities: ["Product-Led Growth", "Market Analysis", "Acquisition & Retention", "Roadmap Planning"],
-    },
-    whatsapp: {
-      eyebrow: "PM Case Study · 03",
-      title: "WhatsApp Monetization",
-      linkKey: "whatsappCaseStudy",
-      linkLabel: "Open Full Case Study ↗",
-      summary:
-        "Strategic monetization roadmap exploring sustainable subscription models and measurable success metrics without compromising user sentiment.",
-      highlights: [
-        "Formulated a strategic monetization roadmap incorporating sustainable subscription models.",
-        "Defined key success metrics while balancing revenue generation goals with positive user sentiment.",
-      ],
-      capabilities: ["Monetization Strategy", "Subscription Models", "Success Metrics", "User Sentiment Balance"],
-    },
+    ...(portfolioData.projects || {}),
+    ...(portfolioData.caseStudies || {}),
   };
 
   // Toast helper
@@ -265,7 +186,27 @@
     });
     capsSection.append(capsHeading, pillWrap);
 
-    modalBody.append(summarySection, highlightsSection, capsSection);
+    modalBody.append(summarySection);
+
+    if (Array.isArray(item.meta) && item.meta.length) {
+      const metaGrid = document.createElement("div");
+      metaGrid.className = "modal-meta-grid";
+      item.meta.forEach((m) => {
+        const cell = document.createElement("div");
+        cell.className = "modal-meta-item";
+        const lbl = document.createElement("span");
+        lbl.className = "modal-meta-label";
+        lbl.textContent = m.label;
+        const val = document.createElement("span");
+        val.className = "modal-meta-val";
+        val.textContent = m.value;
+        cell.append(lbl, val);
+        metaGrid.appendChild(cell);
+      });
+      modalBody.appendChild(metaGrid);
+    }
+
+    modalBody.append(highlightsSection, capsSection);
 
     modalFooter.innerHTML = "";
     const closeBtn = document.createElement("button");
@@ -292,9 +233,20 @@
   }
 
   document.querySelectorAll("[data-modal-target]").forEach((trigger) => {
-    trigger.addEventListener("click", () => {
+    trigger.addEventListener("click", (event) => {
+      if (event.target.closest("a")) return;
       openModal(trigger.getAttribute("data-modal-target"));
     });
+
+    if (trigger.tagName !== "BUTTON") {
+      trigger.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          if (document.activeElement && document.activeElement.tagName === "A") return;
+          event.preventDefault();
+          openModal(trigger.getAttribute("data-modal-target"));
+        }
+      });
+    }
   });
 
   if (modalClose) {

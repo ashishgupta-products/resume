@@ -606,8 +606,88 @@ ul {
   margin-bottom: 12px;
 }
 
-.case-card .card-meta {
+.compact-card,
+.case-card-compact {
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 22px 24px;
+  gap: 0;
+  width: 100%;
+}
+
+.compact-card:hover,
+.compact-card:focus-visible,
+.case-card-compact:hover,
+.case-card-compact:focus-visible {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.compact-card:focus-visible,
+.case-card-compact:focus-visible {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16), var(--shadow-md);
+}
+
+.compact-card-top,
+.case-compact-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
   margin-bottom: 14px;
+}
+
+.case-compact-top .case-index {
+  margin-bottom: 0;
+}
+
+.compact-card-top .card-meta,
+.case-compact-top .card-meta {
+  margin-bottom: 0;
+}
+
+.case-compact-top .card-meta {
+  justify-content: flex-end;
+}
+
+.compact-card .card-title,
+.case-card-compact .card-title {
+  font-size: 1.18rem;
+  margin-bottom: 6px;
+}
+
+.compact-card-sub,
+.case-compact-sub {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.compact-card-cta,
+.case-compact-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.compact-card-cta .cta-arrow,
+.case-compact-cta .cta-arrow {
+  transition: transform 0.18s ease;
+}
+
+.compact-card:hover .cta-arrow,
+.case-card-compact:hover .cta-arrow {
+  transform: translateX(4px);
 }
 
 /* Timeline */
@@ -671,6 +751,12 @@ ul {
   box-shadow: var(--shadow-sm);
 }
 
+.company-logo-box.company-logo-bordered {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 5px;
+}
+
 .company-logo-box.company-logo-wide {
   width: auto;
   min-width: 72px;
@@ -684,6 +770,12 @@ ul {
   min-width: 108px;
   max-width: 128px;
   padding: 8px 11px;
+}
+
+.company-logo-box.company-logo-aha {
+  width: 58px;
+  background: #0073cf;
+  padding: 4px;
 }
 
 .company-logo-box img {
@@ -748,14 +840,40 @@ ul {
   border: 1px solid var(--border);
 }
 
-.education-block {
-  margin-top: 64px;
+.edu-single {
+  display: block;
 }
 
-.edu-grid {
+.edu-featured {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.edu-featured-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.certs-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+}
+
+.certs-grid .edu-title {
+  margin-bottom: 0;
+}
+
+.edu-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .edu-year {
@@ -764,7 +882,11 @@ ul {
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--accent);
-  margin-bottom: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 0;
 }
 
 .edu-title {
@@ -939,7 +1061,7 @@ ul {
 
 .modal-dialog {
   width: 100%;
-  max-width: 620px;
+  max-width: 680px;
   max-height: 88vh;
   overflow-y: auto;
   background: var(--surface);
@@ -1002,6 +1124,41 @@ ul {
   margin: 0;
 }
 
+.modal-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.modal-meta-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.modal-meta-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.modal-meta-val {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 600px) {
+  .modal-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .modal-footer {
   margin-top: 24px;
   padding-top: 16px;
@@ -1053,7 +1210,7 @@ ul {
 @media (max-width: 960px) {
   .projects-grid,
   .cases-grid,
-  .edu-grid {
+  .certs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1085,11 +1242,114 @@ ul {
   .projects-grid,
   .cases-grid,
   .skills-grid,
-  .edu-grid {
+  .certs-grid {
     grid-template-columns: 1fr;
   }
 
   .section {
     padding: 60px 0;
+  }
+}
+
+/* Full-Page Case Study View */
+.case-page-main {
+  padding: 44px 0 84px;
+}
+
+.case-page-container {
+  max-width: 820px;
+}
+
+.back-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  transition: color 0.16s ease;
+}
+
+.back-crumb:hover {
+  color: var(--accent);
+}
+
+.case-page-header {
+  margin-bottom: 28px;
+}
+
+.case-page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 2.65rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+.case-page-lead {
+  font-size: 1.08rem;
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+  line-height: 1.7;
+}
+
+.case-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.case-page-meta {
+  margin-bottom: 24px;
+}
+
+.case-page-section {
+  margin-bottom: 20px;
+}
+
+.case-section-heading {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.case-page-deck-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  margin-bottom: 48px;
+}
+
+.case-page-deck-banner .case-section-heading {
+  margin-bottom: 6px;
+}
+
+.case-deck-note {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  max-width: 460px;
+}
+
+.case-next-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .case-page-main {
+    padding: 32px 0 60px;
+  }
+
+  .case-next-grid {
+    grid-template-columns: 1fr;
   }
 }

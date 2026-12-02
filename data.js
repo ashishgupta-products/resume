@@ -1,0 +1,147 @@
+/**
+ * Shared structured content for Projects (modals) and Case Studies (full pages).
+ */
+window.PORTFOLIO_DATA = {
+  projects: {
+    earnbyapps: {
+      eyebrow: "Live Web Product",
+      title: "EarnByApps.com",
+      linkKey: "earnByApps",
+      linkLabel: "Visit EarnByApps.com ↗",
+      meta: [
+        { label: "Status", value: "Live Product" },
+        { label: "Focus", value: "Growth & Retention" },
+        { label: "Tech", value: "APIs & SQL Tuning" },
+      ],
+      summary:
+        "End-to-end reward and user engagement platform engineered with a focus on onboarding conversion, automated payout workflows, and reliable peak-traffic performance.",
+      highlights: [
+        "Designed and implemented end-to-end features like user onboarding and automated payout tracking to drive growth and retention.",
+        "Integrated third-party APIs to streamline reward distribution and real-time user activity monitoring.",
+        "Optimized database queries to improve platform response time during peak traffic periods.",
+      ],
+      capabilities: ["User Onboarding", "Automated Payouts", "Third-Party API Integration", "SQL & Query Optimization"],
+    },
+    ipopreipo: {
+      eyebrow: "Active Product Build",
+      title: "IPO & Pre-IPO Intelligence Platform",
+      linkKey: "ipopreipo",
+      linkLabel: "Open ipopreipo.vercel.app ↗",
+      meta: [
+        { label: "Status", value: "Active Build" },
+        { label: "Domain", value: "FinTech / Pre-IPO" },
+        { label: "Automation", value: "Filing Data Extraction" },
+      ],
+      summary:
+        "Real-time IPO intelligence platform consolidating broker research, market news, and regulatory filing extraction to support faster pre-IPO asset analysis.",
+      highlights: [
+        "Developing a real-time IPO intelligence platform with integrated broker research and news tracking.",
+        "Building financial tool specifications to simplify investor decision-making and pre-IPO asset analysis.",
+        "Implementing automated data extraction from regulatory filings for real-time valuation updates.",
+      ],
+      capabilities: ["Product Specifications", "FinTech Workflows", "Automated Data Extraction", "Real-Time Intelligence"],
+    },
+    grandtest: {
+      eyebrow: "Live Web Product",
+      title: "GrandTest — Mock Tests & Live Rankings",
+      linkKey: "grandtest",
+      linkLabel: "Open grandtestt.vercel.app ↗",
+      meta: [
+        { label: "Coverage", value: "704 Exam Portals" },
+        { label: "Authoring", value: "PDF / DOCX Upload" },
+        { label: "Modes", value: "Cohort & 1v1 Drills" },
+      ],
+      summary:
+        "Full-featured exam preparation and cohort testing platform covering 704 national and state exam portals, PDF/DOCX test authoring, and timed 1v1 peer challenges.",
+      highlights: [
+        "Built a realistic CBT simulator supporting 704 exam portals (NEET-PG, SSC CGL, IBPS PO, UPSC CSE, JEE Main, etc.) with authentic timers, question palettes, mark-for-review flags, and exact negative marking rules (+4/−1, +2/−0.50, +1/−0.33).",
+        "Created an educator workflow to import 200-question PDF or DOCX sheets with diagram paste support, automatic answer key checks, and shareable test codes.",
+        "Delivered instant percentile rankings with speed tie-breakers, server-side answer key protection until submission, auto-saved responses, and 5-question 1v1 drills.",
+      ],
+      capabilities: ["704 Exam Portals", "PDF/DOCX Ingestion", "CBT & Marking Engine", "Live Percentile Rankings", "1v1 Peer Drills"],
+    },
+  },
+  caseStudies: {
+    arani: {
+      id: "arani",
+      index: "01",
+      eyebrow: "PM Case Study · 01",
+      title: "Arani Marketplace",
+      shortDesc: "Handmade marketplace strategy & low-fidelity prototypes.",
+      tags: ["6-Phase PLM", "Figma"],
+      linkKey: "araniCaseStudy",
+      linkLabel: "Open Full Case Deck ↗",
+      meta: [
+        { label: "Domain", value: "Handmade Marketplace" },
+        { label: "Framework", value: "6-Phase PLM" },
+        { label: "Deliverable", value: "Figma Prototypes" },
+      ],
+      summary:
+        "A user-centric handmade marketplace product strategy built across a complete 6-phase Product Lifecycle Management (PLM) process—combining discovery research with actionable product flows.",
+      highlights: [
+        "Executed a full 6-phase Product Lifecycle Management (PLM) process including comprehensive user research.",
+        "Developed a user-centric handmade marketplace strategy supported by low-fidelity Figma prototypes.",
+      ],
+      capabilities: [
+        "6-Phase PLM",
+        "Comprehensive User Research",
+        "Marketplace Strategy",
+        "Low-Fidelity Figma Prototyping",
+      ],
+    },
+    "amazon-music": {
+      id: "amazon-music",
+      index: "02",
+      eyebrow: "PM Case Study · 02",
+      title: "Amazon Music Strategy",
+      shortDesc: "Acquisition & retention levers for Indian streaming.",
+      tags: ["PLG Strategy", "Market Analysis"],
+      linkKey: "amazonMusicCaseStudy",
+      linkLabel: "Open Full Case Deck ↗",
+      meta: [
+        { label: "Market", value: "Indian Music Streaming" },
+        { label: "Framework", value: "Product-Led Growth" },
+        { label: "Focus", value: "Acquisition & Retention" },
+      ],
+      summary:
+        "A Product-Led Growth (PLG) strategy and product roadmap informed by in-depth market analysis, identifying high-impact growth levers tailored for the Indian music streaming market.",
+      highlights: [
+        "Designed a Product-Led Growth (PLG) strategy and roadmap using in-depth market analysis.",
+        "Identified high-impact acquisition and retention levers tailored for the Indian music streaming market.",
+      ],
+      capabilities: [
+        "Product-Led Growth (PLG)",
+        "Market Analysis",
+        "Acquisition & Retention Levers",
+        "Roadmap Planning",
+      ],
+    },
+    whatsapp: {
+      id: "whatsapp",
+      index: "03",
+      eyebrow: "PM Case Study · 03",
+      title: "WhatsApp Monetization",
+      shortDesc: "Sustainable subscriptions balanced with user sentiment.",
+      tags: ["Monetization", "Metrics"],
+      linkKey: "whatsappCaseStudy",
+      linkLabel: "Open Full Case Deck ↗",
+      meta: [
+        { label: "Domain", value: "Messaging Monetization" },
+        { label: "Model", value: "Sustainable Subscriptions" },
+        { label: "Guardrail", value: "User Sentiment Balance" },
+      ],
+      summary:
+        "A strategic monetization roadmap incorporating sustainable subscription models and clearly defined success metrics—structured to drive revenue while safeguarding positive user sentiment.",
+      highlights: [
+        "Formulated a strategic monetization roadmap incorporating sustainable subscription models.",
+        "Defined key success metrics while balancing revenue generation goals with positive user sentiment.",
+      ],
+      capabilities: [
+        "Monetization Roadmap",
+        "Subscription Models",
+        "Success Metrics Definition",
+        "User Sentiment Guardrails",
+      ],
+    },
+  },
+};
