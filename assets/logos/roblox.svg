@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="11" fill="#0B0B0D"/>
+  <!-- Official Roblox tilted square with hollow center -->
+  <g transform="rotate(14 24 24)">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M11 11H37V37H11V11ZM20.4 20.4V27.6H27.6V20.4H20.4Z" fill="#FFFFFF"/>
+  </g>
+</svg>
