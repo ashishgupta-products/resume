@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashish Gupta — Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm 14mm;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 9.6pt;
+      line-height: 1.44;
+      color: #0f172a;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 24px;
+    }
+
+    @media print {
+      .page {
+        max-width: none;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .toolbar-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid #0f172a;
+      background: #0f172a;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Header */
+    .resume-header {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .resume-name {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 21pt;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin: 0 0 4px;
+      color: #0f172a;
+    }
+
+    .resume-contact {
+      font-size: 9pt;
+      color: #334155;
+      margin: 0 0 8px;
+    }
+
+    .resume-summary {
+      font-size: 9.2pt;
+      font-style: italic;
+      color: #334155;
+      margin: 0 auto;
+      max-width: 680px;
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin: 0 0 8px;
+    }
+
+    .subsection-title {
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0 0 5px;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .item-block {
+      break-inside: avoid;
+      margin-bottom: 8px;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 9.6pt;
+      color: #0f172a;
+    }
+
+    .item-meta {
+      font-size: 8.6pt;
+      color: #475569;
+      white-space: nowrap;
+    }
+
+    .item-sub {
+      font-size: 8.8pt;
+      color: #475569;
+      margin: 0 0 3px;
+    }
+
+    ul.bullets {
+      margin: 0;
+      padding-left: 15px;
+    }
+
+    ul.bullets li {
+      margin-bottom: 2.5px;
+      font-size: 9pt;
+      color: #1e293b;
+    }
+
+    .projects-grid ul.bullets li {
+      font-size: 8.4pt;
+      line-height: 1.38;
+    }
+
+    /* Certs & Education */
+    .certs-list {
+      margin: 0;
+      padding-left: 15px;
+      columns: 2;
+      column-gap: 20px;
+    }
+
+    .certs-list li {
+      font-size: 9pt;
+      margin-bottom: 3px;
+      break-inside: avoid;
+    }
+
+    .skills-text {
+      margin: 0;
+      font-size: 9.2pt;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="toolbar no-print">
+      <a href="index.html">← Back to Portfolio</a>
+      <button type="button" class="toolbar-btn" onclick="window.print()">Save / Print PDF</button>
+    </div>
+
+    <header class="resume-header">
+      <h1 class="resume-name">ASHISH GUPTA</h1>
+      <p class="resume-contact">
+        <a href="mailto:aashish.gupta.mails@gmail.com">aashish.gupta.mails@gmail.com</a> |
+        +91 8319250462 | Bangalore |
+        <a href="https://github.com/ashishgupta-products">GitHub ↗</a> |
+        <a href="https://ashishgupta-products.github.io/resume/">Portfolio ↗</a>
+      </p>
+      <p class="resume-summary">
+        Aspiring Product Manager leveraging a strong foundation in customer operations and data analytics to drive user-centric product strategy. Passionate about bridging the gap between customer needs and technical execution to build impactful, scalable digital solutions.
+      </p>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Live &amp; Personal Projects</h2>
+      <div class="projects-grid">
+        <div class="item-block">
+          <div class="item-head">
+            <a class="item-title" href="https://earnbyapps.com">EarnByApps.com ↗</a>
+          </div>
+          <ul class="bullets">
+            <li>Designed and implemented end-to-end features like user onboarding and automated payout tracking to drive growth and retention.</li>
+            <li>Integrated third-party APIs to streamline reward distribution and real-time user activity monitoring.</li>
+            <li>Optimized database queries to improve platform response time during peak traffic periods.</li>
+          </ul>
+        </div>
+
+        <div class="item-block">
+          <div class="item-head">
+            <a class="item-title" href="https://ipopreipo.vercel.app">ipopreipo.vercel.app ↗</a>
+          </div>
+          <ul class="bullets">
+            <li>Developing a real-time IPO intelligence platform with integrated broker research and news tracking.</li>
+            <li>Building financial tool specifications to simplify investor decision-making and pre-IPO asset analysis.</li>
+            <li>Implementing automated data extraction from regulatory filings for real-time valuation updates.</li>
+          </ul>
+        </div>
+
+        <div class="item-block">
+          <div class="item-head">
+            <a class="item-title" href="https://grandtestt.vercel.app/">GrandTest ↗</a>
+          </div>
+          <ul class="bullets">
+            <li>Built a realistic CBT simulator supporting 704 exam portals with authentic timers, question palettes, and negative marking rules.</li>
+            <li>Implemented PDF/DOCX 200-question paper ingestion with diagram paste support and joinable test codes.</li>
+            <li>Designed live percentile rankings, speed tie-breakers, server-side answer key protection, and 1v1 drills.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Product Management Case Studies</h2>
+
+      <div class="item-block">
+        <div class="item-head">
+          <a class="item-title" href="https://drive.google.com/file/d/1lXAYggR0q7bi6FUvG-9lJzL6ZBWINHoB/view?usp=sharing">Arani Marketplace ↗</a>
+          <span class="item-meta">6-Phase PLM · Figma</span>
+        </div>
+        <ul class="bullets">
+          <li>Executed a full 6-phase Product Lifecycle Management (PLM) process including comprehensive user research.</li>
+          <li>Developed a user-centric handmade marketplace strategy supported by low-fidelity Figma prototypes.</li>
+        </ul>
+      </div>
+
+      <div class="item-block">
+        <div class="item-head">
+          <a class="item-title" href="https://drive.google.com/open?id=1FvyPuprwcYcAhuSrJ4ycUCcOz_H9qbe0d5QLCY6gwnk">Amazon Music Strategy ↗</a>
+          <span class="item-meta">PLG · Market Analysis</span>
+        </div>
+        <ul class="bullets">
+          <li>Designed a Product-Led Growth (PLG) strategy and roadmap using in-depth market analysis.</li>
+          <li>Identified high-impact acquisition and retention levers tailored for the Indian music streaming market.</li>
+        </ul>
+      </div>
+
+      <div class="item-block">
+        <div class="item-head">
+          <a class="item-title" href="https://drive.google.com/open?id=183jJWbydeEcCdklYHCD58E2-7s5udq5o">WhatsApp Monetization ↗</a>
+          <span class="item-meta">Subscriptions · Success Metrics</span>
+        </div>
+        <ul class="bullets">
+          <li>Formulated a strategic monetization roadmap incorporating sustainable subscription models.</li>
+          <li>Defined key success metrics while balancing revenue generation goals with positive user sentiment.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Work Experience</h2>
+
+      <div class="item-block">
+        <div class="item-head">
+          <span class="item-title">Customer Support Executive — Consultant | PrepLadder (Edtech)</span>
+          <span class="item-meta">Bangalore | Aug 2026 – Present</span>
+        </div>
+        <ul class="bullets">
+          <li>Managed and resolved critical escalations for key medical PG offerings—including QBank, Rapid Revision, Test Series, and physical Notes—ensuring continuous support for candidates preparing for NEET-PG, INI-CET, and FMGE and many more offerings.</li>
+          <li>Transformed user feedback and bug submissions regarding video playback, SPARK flashcards, and subscription enhancements into actionable product requirements for technical and product partners.</li>
+          <li>Optimized support procedures for DRM access issues, device registration limits, and payment/EMI queries, driving higher first-contact resolution rates and lowering repetitive ticket counts.</li>
+        </ul>
+      </div>
+
+      <div class="item-block">
+        <div class="item-head">
+          <span class="item-title">Customer Support Executive — Roblox Gaming | iEnergizer IT Services</span>
+          <span class="item-meta">Bangalore | Nov 2025 – Aug 2026</span>
+        </div>
+        <ul class="bullets">
+          <li>Served as a Trust &amp; Safety Agent, investigating and resolving complex account ownership and identity verification disputes to maintain platform integrity and security.</li>
+          <li>Performed forensic analysis on suspicious account activity to mitigate fraud and unauthorized access, ensuring strict adherence to community safety standards.</li>
+          <li>Advocated for product improvements by identifying systemic friction points in account recovery workflows, collaborating with cross-functional teams to streamline verification processes and enhance user experience.</li>
+        </ul>
+      </div>
+
+      <div class="item-block">
+        <div class="item-head">
+          <span class="item-title">Customer Support Executive — Consultant | GreedyGame Media Pvt Ltd</span>
+          <span class="item-meta">Bangalore | May 2025 – Oct 2025</span>
+        </div>
+        <ul class="bullets">
+          <li>Optimized service turnaround time by 20% through cross-functional coordination between Product, Tech, and Sales teams.</li>
+          <li>Managed client queries and retention strategies, maintaining high satisfaction levels across a portfolio of mobile app developers.</li>
+        </ul>
+      </div>
+
+      <div class="item-block">
+        <div class="item-head">
+          <span class="item-title">Lead Generation Specialist | Masai School</span>
+          <span class="item-meta">Bangalore | Jul 2023 – Nov 2023</span>
+        </div>
+        <ul class="bullets">
+          <li>Identified 200+ high-potential hiring partners monthly using LinkedIn Sales Navigator and data-driven web scraping.</li>
+          <li>Analyzed conversion metrics to refine targeting strategies, increasing lead quality for the placement team and converting them to partner.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="item-block">
+        <div class="item-head">
+          <span class="item-title">B.Tech (Computer Science &amp; Engineering) — Rungta College of Engineering and Technology (CSVTU)</span>
+          <span class="item-meta">2022</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Certifications</h2>
+      <ul class="certs-list">
+        <li><strong>Product Management Certification</strong> — Internshala (2025)</li>
+        <li><strong>Business Analytics Certification</strong> — TuteDude</li>
+        <li><a href="https://drive.google.com/file/d/1IvOwVoDgyEAO7SAKZv4lincFxOOlfSbw/view"><strong>Digital Marketing Certification ↗</strong></a> — Google (2022)</li>
+        <li><a href="https://www.linkedin.com/learning/certificates/46bff42dfd71f5b26278b6c30b7ce917ec09fc5812f44f8661054ede5ebbdfd0"><strong>Product Management Professional Certificate ↗</strong></a> — Aha! (LinkedIn Learning)</li>
+        <li><a href="https://ninjasfiles.s3.amazonaws.com/certificate1730732a39eb609e938e1eb25cd5ec1f72de7f9.pdf"><strong>Data Structure ↗</strong></a> — Coding Ninjas</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Product Management Toolkit &amp; Skills</h2>
+      <p class="skills-text">
+        Product Strategy, PLM, Agile/Scrum, Roadmap Planning, UX Research, Wireframing (Figma), Design Thinking, SQL, Data Analysis, Metrics Dashboards, Jira, Notion, and Confluence.
+      </p>
+    </section>
+  </div>
+</body>
+</html>
