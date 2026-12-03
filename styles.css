@@ -441,6 +441,10 @@ ul {
     margin: 0 auto;
   }
 
+  .hero-contact-icons {
+    justify-content: center;
+  }
+
   .hero-portrait-card {
     max-width: 240px;
   }
@@ -1300,95 +1304,43 @@ ul {
 }
 
 /* Contact */
-.contact-cards-grid {
+.hero-contact-icons {
+  margin-top: 24px;
+}
+
+.contact-icons-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-icon-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  place-items: center;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
-.contact-simple-card {
-  padding: 22px 24px;
-  gap: 10px;
-  height: 100%;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.contact-simple-card:hover {
+.contact-icon-btn:hover,
+.contact-icon-btn:focus-visible {
   border-color: var(--accent-border);
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
+  outline: none;
 }
 
-.contact-label {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.contact-link {
-  font-weight: 600;
-  font-size: 0.98rem;
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-
-.contact-link:hover {
-  color: var(--accent);
-}
-
-.contact-card-foot {
-  margin-top: auto;
-  padding-top: 6px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.contact-whatsapp-link {
-  display: inline-flex;
-  align-items: center;
-}
-
-.contact-whatsapp-link:hover {
-  border-color: var(--live-border);
-  color: var(--live-text);
-  background: var(--live-bg);
-}
-
-.contact-value-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 2px;
-}
-
-.copy-btn {
-  padding: 5px 11px;
-  border-radius: 6px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-soft);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.copy-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-
-@media (max-width: 900px) {
-  .contact-cards-grid {
-    grid-template-columns: 1fr;
-  }
+.contact-icon-btn img,
+.contact-icon-btn svg {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
 }
 
 /* Footer */

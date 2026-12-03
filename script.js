@@ -360,7 +360,7 @@
     });
   });
 
-  // Floating Back to Top visibility
+  // Floating Back to Top visibility & smooth scroll (sticky header safe)
   const backToTopBtn = document.getElementById("back-to-top");
   if (backToTopBtn) {
     const syncBackToTop = () => {
@@ -369,4 +369,11 @@
     syncBackToTop();
     window.addEventListener("scroll", syncBackToTop, { passive: true });
   }
+
+  document.querySelectorAll('a[href="#top"]').forEach((topLink) => {
+    topLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
 })();
