@@ -265,20 +265,4 @@
       setMobileNav(false);
     }
   });
-
-  // Contact form mailto composer
-  const contactForm = document.getElementById("contact-form");
-  if (contactForm) {
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = document.getElementById("sender-name").value.trim();
-      const subject = document.getElementById("sender-subject").value.trim();
-      const message = document.getElementById("sender-message").value.trim();
-
-      const mailSubject = encodeURIComponent(`[Portfolio] ${subject} — ${name}`);
-      const mailBody = encodeURIComponent(`Hi Ashish,\n\n${message}\n\nBest regards,\n${name}`);
-      window.location.href = `mailto:${config.email}?subject=${mailSubject}&body=${mailBody}`;
-      showToast("Opening your email client...");
-    });
-  }
 })();
