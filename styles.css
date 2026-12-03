@@ -424,11 +424,20 @@ ul {
 @media (max-width: 900px) {
   .hero-main {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 
   .hero-portrait-wrap {
+    order: -1;
     justify-content: center;
+  }
+
+  .hero-copy {
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin: 0 auto;
   }
 
   .hero-portrait-card {
@@ -1284,6 +1293,10 @@ ul {
     padding: 0 18px;
   }
 
+  .brand {
+    display: none;
+  }
+
   .nav-resume-btn,
   .case-nav-back {
     padding: 7px 11px;
@@ -1331,10 +1344,6 @@ ul {
 }
 
 @media (max-width: 480px) {
-  .brand-name {
-    font-size: 0.94rem;
-  }
-
   .nav-resume-btn {
     padding: 6px 10px;
     font-size: 0.8rem;
