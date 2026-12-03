@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -29,13 +29,14 @@
       </button>
 
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
         <a href="#projects" class="nav-link">Live Builds</a>
         <a href="#case-studies" class="nav-link">Case Studies</a>
         <a href="#experience" class="nav-link">Experience</a>
-        <a href="#education" class="nav-link">Education</a>
-        <a href="#certifications" class="nav-link">Certifications</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#tools" class="nav-link">Tools</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
       </nav>
 
       <div class="nav-actions">
@@ -46,13 +47,14 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="container mobile-nav-inner">
+        <a href="#about" class="mobile-nav-link">About</a>
         <a href="#projects" class="mobile-nav-link">Live Builds</a>
         <a href="#case-studies" class="mobile-nav-link">Case Studies</a>
         <a href="#experience" class="mobile-nav-link">Experience</a>
-        <a href="#education" class="mobile-nav-link">Education</a>
-        <a href="#certifications" class="mobile-nav-link">Certifications</a>
         <a href="#skills" class="mobile-nav-link">Skills</a>
         <a href="#tools" class="mobile-nav-link">Tools</a>
+        <a href="#education" class="mobile-nav-link">Education</a>
+        <a href="#certifications" class="mobile-nav-link">Certifications</a>
         <a href="assets/Ashish-Gupta-Resume.pdf" download="Ashish-Gupta-Resume.pdf" class="btn btn-secondary mobile-cta">Download Resume ↓</a>
       </div>
     </div>
@@ -60,7 +62,7 @@
 
   <main id="main-content">
     <!-- Hero Section -->
-    <section class="hero">
+    <section class="hero" id="about">
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="container hero-container">
         <div class="hero-main">
@@ -107,7 +109,7 @@
               </a>
 
               <a
-                href="#"
+                href="https://www.linkedin.com/in/aashishguptaa/"
                 data-config-link="linkedin"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -315,10 +317,10 @@
 
         <div class="cases-grid">
           <!-- Case Study 1: Arani Marketplace -->
-          <article class="card case-card case-card-compact reveal">
-            <a href="case-study.html?id=arani" class="case-cover-frame" aria-label="Open Arani Marketplace case study overview">
+          <a href="https://drive.google.com/file/d/1lXAYggR0q7bi6FUvG-9lJzL6ZBWINHoB/view?usp=sharing" data-config-link="araniCaseStudy" target="_blank" rel="noopener noreferrer" class="card case-card case-card-compact reveal" aria-label="Open Arani Marketplace case study deck">
+            <div class="case-cover-frame">
               <img src="assets/cases/arani.jpg" alt="Arani Marketplace deck cover" class="case-cover-img" loading="lazy" />
-            </a>
+            </div>
             <div class="case-compact-top">
               <span class="case-index">01</span>
               <div class="card-meta">
@@ -328,19 +330,15 @@
             </div>
             <h3 class="card-title">Arani Marketplace</h3>
             <p class="case-compact-sub">Handmade marketplace strategy &amp; low-fidelity prototypes.</p>
-            <div class="case-compact-actions">
-              <a href="case-study.html?id=arani" class="case-compact-cta">Overview <span class="cta-arrow" aria-hidden="true">→</span></a>
-              <a href="https://drive.google.com/file/d/1lXAYggR0q7bi6FUvG-9lJzL6ZBWINHoB/view?usp=sharing" data-config-link="araniCaseStudy" target="_blank" rel="noopener noreferrer" class="case-proof-link">Proof of Work <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+          </a>
 
           <!-- Case Study 2: Amazon Music Strategy -->
-          <article class="card case-card case-card-compact reveal">
-            <a href="case-study.html?id=amazon-music" class="case-cover-frame case-cover-placeholder case-cover-amazon" aria-label="Open Amazon Music Strategy case study overview">
+          <a href="case-study.html?id=amazon-music" class="card case-card case-card-compact reveal" aria-label="Open Amazon Music Strategy case study breakdown">
+            <div class="case-cover-frame case-cover-placeholder case-cover-amazon">
               <span class="case-cover-kicker">PLG CASE STUDY · 02</span>
               <span class="case-cover-headline">Amazon Music India</span>
               <span class="case-cover-caption">Acquisition &amp; Retention Roadmap</span>
-            </a>
+            </div>
             <div class="case-compact-top">
               <span class="case-index">02</span>
               <div class="card-meta">
@@ -350,17 +348,13 @@
             </div>
             <h3 class="card-title">Amazon Music Strategy</h3>
             <p class="case-compact-sub">Acquisition &amp; retention levers for Indian streaming.</p>
-            <div class="case-compact-actions">
-              <a href="case-study.html?id=amazon-music" class="case-compact-cta">Overview <span class="cta-arrow" aria-hidden="true">→</span></a>
-              <a href="https://drive.google.com/open?id=1FvyPuprwcYcAhuSrJ4ycUCcOz_H9qbe0d5QLCY6gwnk" data-config-link="amazonMusicCaseStudy" target="_blank" rel="noopener noreferrer" class="case-proof-link">Proof of Work <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+          </a>
 
           <!-- Case Study 3: WhatsApp Monetization -->
-          <article class="card case-card case-card-compact reveal">
-            <a href="case-study.html?id=whatsapp" class="case-cover-frame" aria-label="Open WhatsApp Monetization case study overview">
+          <a href="https://drive.google.com/open?id=183jJWbydeEcCdklYHCD58E2-7s5udq5o" data-config-link="whatsappCaseStudy" target="_blank" rel="noopener noreferrer" class="card case-card case-card-compact reveal" aria-label="Open WhatsApp Monetization case study deck">
+            <div class="case-cover-frame">
               <img src="assets/cases/whatsapp.jpg" alt="WhatsApp Monetization PRD cover" class="case-cover-img" loading="lazy" />
-            </a>
+            </div>
             <div class="case-compact-top">
               <span class="case-index">03</span>
               <div class="card-meta">
@@ -370,17 +364,13 @@
             </div>
             <h3 class="card-title">WhatsApp Monetization</h3>
             <p class="case-compact-sub">Sustainable subscriptions balanced with user sentiment.</p>
-            <div class="case-compact-actions">
-              <a href="case-study.html?id=whatsapp" class="case-compact-cta">Overview <span class="cta-arrow" aria-hidden="true">→</span></a>
-              <a href="https://drive.google.com/open?id=183jJWbydeEcCdklYHCD58E2-7s5udq5o" data-config-link="whatsappCaseStudy" target="_blank" rel="noopener noreferrer" class="case-proof-link">Proof of Work <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+          </a>
 
           <!-- Case Study 4: LinkedIn Mentorship Feature -->
-          <article class="card case-card case-card-compact reveal">
-            <a href="case-study.html?id=linkedin-mentorship" class="case-cover-frame" aria-label="Open LinkedIn Mentorship Feature case study overview">
+          <a href="https://drive.google.com/file/d/1PoE_Mho-VeE8jFZMggGa7g6l8TPIpVbR/view?usp=sharing" data-config-link="linkedinMentorshipCaseStudy" target="_blank" rel="noopener noreferrer" class="card case-card case-card-compact reveal" aria-label="Open LinkedIn Mentorship Feature case study deck">
+            <div class="case-cover-frame">
               <img src="assets/cases/linkedin-mentorship.jpg" alt="LinkedIn Mentorship Feature deck cover" class="case-cover-img" loading="lazy" />
-            </a>
+            </div>
             <div class="case-compact-top">
               <span class="case-index">04</span>
               <div class="card-meta">
@@ -390,17 +380,13 @@
             </div>
             <h3 class="card-title">LinkedIn Mentorship Feature</h3>
             <p class="case-compact-sub">Mentee &amp; mentor discovery, dashboards &amp; Figma prototype.</p>
-            <div class="case-compact-actions">
-              <a href="case-study.html?id=linkedin-mentorship" class="case-compact-cta">Overview <span class="cta-arrow" aria-hidden="true">→</span></a>
-              <a href="https://drive.google.com/file/d/1PoE_Mho-VeE8jFZMggGa7g6l8TPIpVbR/view?usp=sharing" data-config-link="linkedinMentorshipCaseStudy" target="_blank" rel="noopener noreferrer" class="case-proof-link">Proof of Work <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+          </a>
 
           <!-- Case Study 5: Metaverse in Education -->
-          <article class="card case-card case-card-compact reveal">
-            <a href="case-study.html?id=metaverse-education" class="case-cover-frame" aria-label="Open Metaverse in Education case study overview">
+          <a href="https://drive.google.com/file/d/1jgteja4L7YMao6tYRjsnnumt-IrnB6uv/view?usp=sharing" data-config-link="metaverseEducationCaseStudy" target="_blank" rel="noopener noreferrer" class="card case-card case-card-compact reveal" aria-label="Open Metaverse in Education case study deck">
+            <div class="case-cover-frame">
               <img src="assets/cases/metaverse-education.jpg" alt="Metaverse in Education deck cover" class="case-cover-img" loading="lazy" />
-            </a>
+            </div>
             <div class="case-compact-top">
               <span class="case-index">05</span>
               <div class="card-meta">
@@ -410,11 +396,7 @@
             </div>
             <h3 class="card-title">Metaverse in Education</h3>
             <p class="case-compact-sub">Market sizing, competitor benchmarking &amp; user personas.</p>
-            <div class="case-compact-actions">
-              <a href="case-study.html?id=metaverse-education" class="case-compact-cta">Overview <span class="cta-arrow" aria-hidden="true">→</span></a>
-              <a href="https://drive.google.com/file/d/1jgteja4L7YMao6tYRjsnnumt-IrnB6uv/view?usp=sharing" data-config-link="metaverseEducationCaseStudy" target="_blank" rel="noopener noreferrer" class="case-proof-link">Proof of Work <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+          </a>
         </div>
       </div>
     </section>
@@ -452,6 +434,25 @@
                 <li>Optimized support procedures for DRM access issues, device registration limits, and payment/EMI queries, driving higher first-contact resolution rates and lowering repetitive ticket counts.</li>
               </ul>
               <button type="button" class="timeline-expand-btn" aria-expanded="false">Read more</button>
+              <a
+                href="assets/awards/prepladder-bug-hunter.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="timeline-media-card"
+              >
+                <img
+                  src="assets/awards/prepladder-bug-hunter.jpg"
+                  alt="PrepLadder Bug hunt and Product idea challenge award"
+                  class="timeline-media-thumb"
+                  width="104"
+                  height="54"
+                  loading="lazy"
+                />
+                <span class="timeline-media-text">
+                  <span class="timeline-media-title">Bug hunt and Product idea challenge</span>
+                  <span class="timeline-media-sub">Top Bug Hunter · View ↗</span>
+                </span>
+              </a>
             </div>
           </article>
 
@@ -524,117 +525,6 @@
                 <li>Analyzed conversion metrics to refine targeting strategies, increasing lead quality for the placement team and converting them to partner.</li>
               </ul>
             </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills & Education -->
-    <!-- Education -->
-    <section class="section section-alt" id="education">
-      <div class="container">
-        <div class="section-header compact reveal">
-          <h2 class="section-title">Education</h2>
-        </div>
-
-        <div class="edu-single">
-          <article class="card edu-card edu-featured reveal">
-            <div class="edu-featured-left">
-              <div class="company-logo-box">
-                <img src="assets/logos/rungta.svg" alt="Rungta College of Engineering and Technology (CSVTU) logo" width="44" height="44" />
-              </div>
-              <div>
-                <h3 class="edu-title">B.Tech (Computer Science &amp; Engineering)</h3>
-                <p class="edu-org">Rungta College of Engineering and Technology (CSVTU)</p>
-                <p class="edu-score">8.2 CGPA</p>
-              </div>
-            </div>
-            <span class="edu-year">2022</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Certifications -->
-    <section class="section" id="certifications">
-      <div class="container">
-        <div class="section-header compact reveal">
-          <h2 class="section-title">Certifications</h2>
-        </div>
-
-        <div class="certs-grid">
-          <article class="card edu-card cert-row-card reveal">
-            <div class="cert-row-left">
-              <div class="company-logo-box company-logo-wide">
-                <img src="assets/logos/internshala.svg" alt="Internshala logo" height="44" />
-              </div>
-              <h3 class="edu-title">Product Management Certification</h3>
-            </div>
-          </article>
-          <article class="card edu-card cert-row-card reveal">
-            <div class="cert-row-left">
-              <div class="company-logo-box company-logo-bordered">
-                <img src="assets/logos/tutedude.png" alt="TuteDude logo" width="44" height="44" />
-              </div>
-              <h3 class="edu-title">Business Analytics Certification</h3>
-            </div>
-          </article>
-          <article class="card edu-card cert-row-card reveal">
-            <div class="cert-row-left">
-              <div class="company-logo-box company-logo-bordered">
-                <img src="assets/logos/google.png" alt="Google logo" width="44" height="44" />
-              </div>
-              <h3 class="edu-title">Digital Marketing Certification</h3>
-            </div>
-            <a
-              href="https://drive.google.com/file/d/1IvOwVoDgyEAO7SAKZv4lincFxOOlfSbw/view"
-              data-config-link="googleMarketingCert"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cert-arrow-link"
-              aria-label="Open Google Digital Marketing certificate"
-              title="Open certificate"
-            >
-              <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-          <article class="card edu-card cert-row-card reveal">
-            <div class="cert-row-left">
-              <div class="company-logo-box company-logo-aha">
-                <img src="assets/logos/aha.png" alt="Aha! logo" width="58" height="44" />
-              </div>
-              <h3 class="edu-title">Product Management Professional Certificate (LinkedIn Learning)</h3>
-            </div>
-            <a
-              href="https://www.linkedin.com/learning/certificates/46bff42dfd71f5b26278b6c30b7ce917ec09fc5812f44f8661054ede5ebbdfd0"
-              data-config-link="ahaCert"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cert-arrow-link"
-              aria-label="Open Aha! Product Management Professional Certificate on LinkedIn Learning"
-              title="Open certificate"
-            >
-              <span aria-hidden="true">↗</span>
-            </a>
-          </article>
-          <article class="card edu-card cert-row-card reveal">
-            <div class="cert-row-left">
-              <div class="company-logo-box company-logo-wide company-logo-wordmark">
-                <img src="assets/logos/codingninjas.svg" alt="Coding Ninjas logo" height="44" />
-              </div>
-              <h3 class="edu-title">Data Structure</h3>
-            </div>
-            <a
-              href="https://ninjasfiles.s3.amazonaws.com/certificate1730732a39eb609e938e1eb25cd5ec1f72de7f9.pdf"
-              data-config-link="codingNinjasCert"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="cert-arrow-link"
-              aria-label="Open Coding Ninjas Data Structure certificate"
-              title="Open certificate"
-            >
-              <span aria-hidden="true">↗</span>
-            </a>
           </article>
         </div>
       </div>
@@ -716,10 +606,6 @@
             <img src="assets/tools/notion.svg" alt="" width="20" height="20" />
             <span>Notion</span>
           </div>
-          <div class="tool-chip" title="Specs &amp; playbooks">
-            <img src="assets/tools/confluence.svg" alt="" width="20" height="20" />
-            <span>Confluence</span>
-          </div>
           <div class="tool-chip" title="Queries &amp; DB tuning">
             <img src="assets/tools/sql.svg" alt="" width="20" height="20" />
             <span>SQL</span>
@@ -732,9 +618,13 @@
             <img src="assets/tools/linkedin.svg" alt="" width="20" height="20" />
             <span>Sales Navigator</span>
           </div>
-          <div class="tool-chip" title="Builds &amp; deployment">
+          <div class="tool-chip" title="Version control &amp; repositories">
             <img src="assets/tools/github.svg" alt="" width="20" height="20" />
-            <span>GitHub &amp; Vercel</span>
+            <span>GitHub</span>
+          </div>
+          <div class="tool-chip" title="App hosting &amp; deployment">
+            <img src="assets/tools/vercel.svg" alt="" width="20" height="20" />
+            <span>Vercel</span>
           </div>
           <div class="tool-chip" title="AI product &amp; rapid building">
             <img src="assets/tools/antigravity.png" alt="" width="20" height="20" />
@@ -752,6 +642,108 @@
             <img src="assets/tools/postman.svg" alt="" width="20" height="20" />
             <span>Postman</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <div class="section-header compact reveal">
+          <h2 class="section-title">Education</h2>
+        </div>
+
+        <div class="edu-single">
+          <article class="card edu-card edu-featured reveal">
+            <div class="edu-featured-left">
+              <div class="company-logo-box">
+                <img src="assets/logos/rungta.svg" alt="Rungta College of Engineering and Technology (CSVTU) logo" width="44" height="44" />
+              </div>
+              <div>
+                <h3 class="edu-title">B.Tech (Computer Science &amp; Engineering)</h3>
+                <p class="edu-org">Rungta College of Engineering and Technology (CSVTU)</p>
+                <p class="edu-score">8.2 CGPA</p>
+              </div>
+            </div>
+            <span class="edu-year">2022</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-header compact reveal">
+          <h2 class="section-title">Certifications</h2>
+        </div>
+
+        <div class="certs-grid">
+          <article class="card edu-card cert-row-card reveal">
+            <div class="cert-row-left">
+              <div class="company-logo-box company-logo-wide">
+                <img src="assets/logos/internshala.svg" alt="Internshala logo" height="44" />
+              </div>
+              <h3 class="edu-title">Product Management Certification</h3>
+            </div>
+          </article>
+          <article class="card edu-card cert-row-card reveal">
+            <div class="cert-row-left">
+              <div class="company-logo-box company-logo-bordered">
+                <img src="assets/logos/google.png" alt="Google logo" width="44" height="44" />
+              </div>
+              <h3 class="edu-title">Digital Marketing Certification</h3>
+            </div>
+            <a
+              href="https://drive.google.com/file/d/1IvOwVoDgyEAO7SAKZv4lincFxOOlfSbw/view"
+              data-config-link="googleMarketingCert"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-arrow-link"
+              aria-label="Open Google Digital Marketing certificate"
+              title="Open certificate"
+            >
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="card edu-card cert-row-card reveal">
+            <div class="cert-row-left">
+              <div class="company-logo-box company-logo-aha">
+                <img src="assets/logos/aha.png" alt="Aha! logo" width="58" height="44" />
+              </div>
+              <h3 class="edu-title">Product Management Professional Certificate</h3>
+            </div>
+            <a
+              href="https://www.linkedin.com/learning/certificates/46bff42dfd71f5b26278b6c30b7ce917ec09fc5812f44f8661054ede5ebbdfd0"
+              data-config-link="ahaCert"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-arrow-link"
+              aria-label="Open Aha! Product Management Professional Certificate on LinkedIn Learning"
+              title="Open certificate"
+            >
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="card edu-card cert-row-card reveal">
+            <div class="cert-row-left">
+              <div class="company-logo-box company-logo-wide company-logo-wordmark">
+                <img src="assets/logos/codingninjas.svg" alt="Coding Ninjas logo" height="44" />
+              </div>
+              <h3 class="edu-title">Data Structure</h3>
+            </div>
+            <a
+              href="https://ninjasfiles.s3.amazonaws.com/certificate1730732a39eb609e938e1eb25cd5ec1f72de7f9.pdf"
+              data-config-link="codingNinjasCert"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cert-arrow-link"
+              aria-label="Open Coding Ninjas Data Structure certificate"
+              title="Open certificate"
+            >
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
         </div>
       </div>
     </section>
@@ -777,7 +769,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="config.js?v=3"></script>
+  <script src="config.js?v=5"></script>
   <script src="data.js?v=3"></script>
   <script src="script.js?v=6"></script>
 </body>

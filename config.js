@@ -8,11 +8,13 @@ window.PORTFOLIO_CONFIG = {
     earnByApps: "https://earnbyapps.com",
     ipopreipo: "https://ipopreipo.vercel.app",
     grandtest: "https://grandtestt.vercel.app/",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/aashishguptaa/",
     github: "https://github.com/ashishgupta-products",
     whatsapp: "https://wa.me/918319250462",
     araniCaseStudy: "https://drive.google.com/file/d/1lXAYggR0q7bi6FUvG-9lJzL6ZBWINHoB/view?usp=sharing",
-    amazonMusicCaseStudy: "https://drive.google.com/open?id=1FvyPuprwcYcAhuSrJ4ycUCcOz_H9qbe0d5QLCY6gwnk",
+    // Set sharing to "Anyone with the link" on Google Drive before re-enabling:
+    // https://drive.google.com/open?id=1FvyPuprwcYcAhuSrJ4ycUCcOz_H9qbe0d5QLCY6gwnk
+    amazonMusicCaseStudy: "",
     whatsappCaseStudy: "https://drive.google.com/open?id=183jJWbydeEcCdklYHCD58E2-7s5udq5o",
     linkedinMentorshipCaseStudy: "https://drive.google.com/file/d/1PoE_Mho-VeE8jFZMggGa7g6l8TPIpVbR/view?usp=sharing",
     metaverseEducationCaseStudy: "https://drive.google.com/file/d/1jgteja4L7YMao6tYRjsnnumt-IrnB6uv/view?usp=sharing",

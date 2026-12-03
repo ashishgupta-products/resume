@@ -31,7 +31,7 @@
   document.getElementById("case-title").textContent = current.title;
   document.getElementById("case-summary").textContent = current.summary;
 
-  // Bind Google Drive deck links
+  // Bind Google Drive deck links (hide if URL is empty/private)
   const deckUrl = config.links && config.links[current.linkKey];
   ["case-deck-top", "case-deck-bottom"].forEach((btnId) => {
     const btn = document.getElementById(btnId);
@@ -40,13 +40,13 @@
     if (deckUrl) {
       btn.setAttribute("href", deckUrl);
     } else {
-      btn.setAttribute("href", "#");
-      btn.addEventListener("click", (event) => {
-        event.preventDefault();
-        showToast("Deck URL not configured yet — add it in config.js");
-      });
+      btn.hidden = true;
     }
   });
+  const deckBanner = document.querySelector(".case-page-deck-banner");
+  if (deckBanner && !deckUrl) {
+    deckBanner.hidden = true;
+  }
 
   // Render metadata grid
   const metaContainer = document.getElementById("case-meta");
