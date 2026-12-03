@@ -265,4 +265,30 @@
       setMobileNav(false);
     }
   });
+
+  // Expandable Work Experience bullet lists (> 2 points)
+  document.querySelectorAll(".timeline-card .bullet-list").forEach((list) => {
+    const items = Array.from(list.children).filter((el) => el.tagName === "LI");
+    if (items.length <= 2) return;
+
+    list.classList.add("timeline-list-collapsed");
+
+    const card = list.closest(".timeline-card");
+    let toggleBtn = card ? card.querySelector(".timeline-expand-btn") : list.nextElementSibling;
+    if (!toggleBtn || !toggleBtn.classList.contains("timeline-expand-btn")) {
+      toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "timeline-expand-btn";
+      toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.textContent = "Read more";
+      list.insertAdjacentElement("afterend", toggleBtn);
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const isCollapsed = list.classList.toggle("timeline-list-collapsed");
+      const expanded = !isCollapsed;
+      toggleBtn.setAttribute("aria-expanded", String(expanded));
+      toggleBtn.textContent = expanded ? "Show less" : "Read more";
+    });
+  });
 })();
