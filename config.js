@@ -10,6 +10,7 @@ window.PORTFOLIO_CONFIG = {
     grandtest: "https://grandtestt.vercel.app/",
     linkedin: "",
     github: "https://github.com/ashishgupta-products",
+    whatsapp: "https://wa.me/918319250462",
     araniCaseStudy: "https://drive.google.com/file/d/1lXAYggR0q7bi6FUvG-9lJzL6ZBWINHoB/view?usp=sharing",
     amazonMusicCaseStudy: "https://drive.google.com/open?id=1FvyPuprwcYcAhuSrJ4ycUCcOz_H9qbe0d5QLCY6gwnk",
     whatsappCaseStudy: "https://drive.google.com/open?id=183jJWbydeEcCdklYHCD58E2-7s5udq5o",
