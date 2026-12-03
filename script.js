@@ -291,4 +291,82 @@
       toggleBtn.textContent = expanded ? "Show less" : "Read more";
     });
   });
+
+  // Hybrid project card preview toggle (instant screenshot <-> scaled live iframe)
+  const LIVE_FRAME_WIDTH = 1280;
+
+  function scaleLivePreview(viewport) {
+    const iframe = viewport.querySelector(".project-preview-iframe");
+    if (!iframe) return;
+    const scale = viewport.clientWidth / LIVE_FRAME_WIDTH;
+    iframe.style.transform = `scale(${scale})`;
+  }
+
+  document.querySelectorAll(".project-preview-frame").forEach((card) => {
+    const liveBtn = card.querySelector(".preview-live-btn");
+    const viewport = card.querySelector(".project-preview-viewport");
+    const shotLink = card.querySelector(".project-preview-shot-link");
+    const labelEl = liveBtn ? liveBtn.querySelector(".live-btn-label") : null;
+    if (!liveBtn || !viewport || !shotLink) return;
+
+    const liveUrl = liveBtn.getAttribute("data-live-url");
+    const liveTitle = liveBtn.getAttribute("data-live-title") || "Live website preview";
+    let iframe = null;
+    let loadingEl = null;
+
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(() => scaleLivePreview(viewport));
+      ro.observe(viewport);
+    } else {
+      window.addEventListener("resize", () => scaleLivePreview(viewport));
+    }
+
+    liveBtn.addEventListener("click", () => {
+      const isActive = liveBtn.getAttribute("aria-pressed") === "true";
+
+      if (isActive) {
+        liveBtn.setAttribute("aria-pressed", "false");
+        if (labelEl) labelEl.textContent = "Live";
+        if (iframe) iframe.hidden = true;
+        if (loadingEl) loadingEl.hidden = true;
+        shotLink.hidden = false;
+        return;
+      }
+
+      liveBtn.setAttribute("aria-pressed", "true");
+      if (labelEl) labelEl.textContent = "Static";
+      shotLink.hidden = true;
+
+      if (!iframe) {
+        loadingEl = document.createElement("div");
+        loadingEl.className = "project-preview-loading";
+        loadingEl.textContent = "Loading live site...";
+
+        iframe = document.createElement("iframe");
+        iframe.className = "project-preview-iframe";
+        iframe.src = liveUrl;
+        iframe.title = liveTitle;
+        iframe.loading = "eager";
+        iframe.addEventListener("load", () => {
+          if (loadingEl) loadingEl.hidden = true;
+        });
+
+        viewport.append(loadingEl, iframe);
+      } else {
+        iframe.hidden = false;
+      }
+
+      scaleLivePreview(viewport);
+    });
+  });
+
+  // Floating Back to Top visibility
+  const backToTopBtn = document.getElementById("back-to-top");
+  if (backToTopBtn) {
+    const syncBackToTop = () => {
+      backToTopBtn.hidden = window.scrollY < 360;
+    };
+    syncBackToTop();
+    window.addEventListener("scroll", syncBackToTop, { passive: true });
+  }
 })();
