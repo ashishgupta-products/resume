@@ -1142,8 +1142,12 @@ ul {
   border-radius: 999px;
 }
 
-.timeline-list-collapsed>li:nth-child(n + 3) {
+.timeline-list-collapsed {
   display: none;
+}
+
+.timeline-list-collapsed + .timeline-expand-btn {
+  margin-top: 0;
 }
 
 .timeline-expand-btn {

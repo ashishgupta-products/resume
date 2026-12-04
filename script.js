@@ -266,10 +266,10 @@
     }
   });
 
-  // Expandable Work Experience bullet lists (> 2 points)
+  // Expandable Work Experience bullet lists (collapsed directly under company header)
   document.querySelectorAll(".timeline-card .bullet-list").forEach((list) => {
     const items = Array.from(list.children).filter((el) => el.tagName === "LI");
-    if (items.length <= 2) return;
+    if (!items.length) return;
 
     list.classList.add("timeline-list-collapsed");
 
