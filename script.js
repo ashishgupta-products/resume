@@ -360,6 +360,51 @@
     });
   });
 
+  // Skills category filter tabs
+  const skillTabs = Array.from(document.querySelectorAll(".skills-filter-tab"));
+  const skillsGrid = document.getElementById("skills-grid");
+  const skillGroups = skillsGrid ? Array.from(skillsGrid.querySelectorAll(".skills-group-card")) : [];
+
+  function setSkillFilter(filterKey, focusTab = false) {
+    if (!skillsGrid || !skillTabs.length) return;
+
+    skillTabs.forEach((tab) => {
+      const isSelected = tab.getAttribute("data-skill-filter") === filterKey;
+      tab.classList.toggle("is-active", isSelected);
+      tab.setAttribute("aria-selected", String(isSelected));
+      if (isSelected) {
+        tab.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+        if (focusTab) tab.focus();
+      }
+    });
+
+    skillsGrid.classList.toggle("is-filtered", filterKey !== "all");
+
+    skillGroups.forEach((group) => {
+      const matches = filterKey === "all" || group.getAttribute("data-skill-category") === filterKey;
+      group.classList.remove("is-entering");
+      group.hidden = !matches;
+      if (matches) {
+        void group.offsetWidth;
+        group.classList.add("is-entering");
+      }
+    });
+  }
+
+  skillTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+      setSkillFilter(tab.getAttribute("data-skill-filter") || "all");
+    });
+
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      const delta = event.key === "ArrowRight" ? 1 : -1;
+      const nextTab = skillTabs[(index + delta + skillTabs.length) % skillTabs.length];
+      setSkillFilter(nextTab.getAttribute("data-skill-filter") || "all", true);
+    });
+  });
+
   // Floating Back to Top visibility & smooth scroll (sticky header safe)
   const backToTopBtn = document.getElementById("back-to-top");
   if (backToTopBtn) {

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=37" />
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -72,7 +72,7 @@
             </h1>
 
             <p class="hero-subtitle reveal">
-              B.Tech (CSE) graduate with experience across <strong>EdTech</strong>, <strong>Trust &amp; Safety</strong>, and <strong>AdTech</strong> operations—bridging customer insights, data analytics, and product strategy to build scalable digital products.
+              B.Tech (CSE) graduate with experience across <strong>EdTech</strong>, <strong>Gaming (Trust &amp; Safety)</strong> &amp; <strong>AdTech</strong> operations—bridging customer insights, data analytics, and product strategy to build scalable digital products.
             </p>
 
             <div class="contact-icons-row hero-contact-icons reveal" id="contact" aria-label="Contact links">
@@ -173,7 +173,7 @@
                   class="browser-url"
                   aria-label="Open earnbyapps.com in a new tab"
                 >
-                  earnbyapps.com ↗
+                  earnbyapps.com
                 </a>
               </div>
               <button
@@ -221,7 +221,7 @@
                   class="browser-url"
                   aria-label="Open ipopreipo.vercel.app in a new tab"
                 >
-                  ipopreipo.vercel.app ↗
+                  ipopreipo.vercel.app
                 </a>
               </div>
               <button
@@ -269,7 +269,7 @@
                   class="browser-url"
                   aria-label="Open grandtestt.vercel.app in a new tab"
                 >
-                  grandtestt.vercel.app ↗
+                  grandtestt.vercel.app
                 </a>
               </div>
               <button
@@ -319,86 +319,116 @@
 
         <div class="cases-grid">
           <!-- Case Study 1: Arani Marketplace -->
-          <a href="https://drive.google.com/file/d/1lXAYggR0q7bi6FUvG-9lJzL6ZBWINHoB/view?usp=sharing" data-config-link="araniCaseStudy" target="_blank" rel="noopener noreferrer" class="card case-card case-card-compact reveal" aria-label="Open Arani Marketplace case study deck">
-            <div class="case-cover-frame">
+          <article class="card case-card case-study-card reveal">
+            <div class="case-cover-frame case-cover-media">
               <img src="assets/cases/arani.jpg" alt="Arani Marketplace deck cover" class="case-cover-img" loading="lazy" />
             </div>
-            <div class="case-compact-top">
-              <span class="case-index">01</span>
+            <div class="case-card-body">
               <div class="card-meta">
                 <span class="tag">6-Phase PLM</span>
                 <span class="tag">Figma</span>
               </div>
+              <h3 class="card-title">Arani Marketplace</h3>
+              <p class="case-study-summary">6-phase PLM marketplace strategy backed by user research &amp; Figma prototypes.</p>
+              <div class="case-card-footer">
+                <button type="button" class="case-overview-btn" data-modal-target="arani">Overview</button>
+                <a href="https://drive.google.com/file/d/1lXAYggR0q7bi6FUvG-9lJzL6ZBWINHoB/view?usp=sharing" data-config-link="araniCaseStudy" target="_blank" rel="noopener noreferrer" class="case-study-cta" aria-label="Read Arani Marketplace case study">
+                  Read Case Study <span class="cta-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
-            <h3 class="card-title">Arani Marketplace</h3>
-            <p class="case-compact-sub">Handmade marketplace strategy &amp; low-fidelity prototypes.</p>
-          </a>
+          </article>
 
           <!-- Case Study 2: Amazon Music Strategy -->
-          <a href="case-study.html?id=amazon-music" class="card case-card case-card-compact reveal" aria-label="Open Amazon Music Strategy case study breakdown">
-            <div class="case-cover-frame case-cover-placeholder case-cover-amazon">
-              <span class="case-cover-kicker">PLG CASE STUDY · 02</span>
-              <span class="case-cover-headline">Amazon Music India</span>
-              <span class="case-cover-caption">Acquisition &amp; Retention Roadmap</span>
+          <article class="card case-card case-study-card reveal">
+            <div class="case-cover-frame case-cover-banner case-cover-amazon">
+              <div class="case-cover-top">
+                <span class="case-cover-badge">02 • PLG STRATEGY</span>
+                <span class="case-cover-date">INDIA</span>
+              </div>
+              <div class="case-cover-content">
+                <span class="case-cover-headline">Amazon Music</span>
+                <span class="case-cover-caption">Acquisition &amp; Retention Roadmap</span>
+              </div>
             </div>
-            <div class="case-compact-top">
-              <span class="case-index">02</span>
+            <div class="case-card-body">
               <div class="card-meta">
                 <span class="tag">PLG Strategy</span>
                 <span class="tag">Market Analysis</span>
               </div>
+              <h3 class="card-title">Amazon Music Strategy</h3>
+              <p class="case-study-summary">Product-Led Growth roadmap with acquisition &amp; retention levers for India.</p>
+              <div class="case-card-footer">
+                <button type="button" class="case-overview-btn" data-modal-target="amazon-music">Overview</button>
+                <a href="case-study.html?id=amazon-music" class="case-study-cta" aria-label="Read Amazon Music Strategy case study">
+                  Read Case Study <span class="cta-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
-            <h3 class="card-title">Amazon Music Strategy</h3>
-            <p class="case-compact-sub">Acquisition &amp; retention levers for Indian streaming.</p>
-          </a>
+          </article>
 
           <!-- Case Study 3: WhatsApp Monetization -->
-          <a href="https://drive.google.com/open?id=183jJWbydeEcCdklYHCD58E2-7s5udq5o" data-config-link="whatsappCaseStudy" target="_blank" rel="noopener noreferrer" class="card case-card case-card-compact reveal" aria-label="Open WhatsApp Monetization case study deck">
-            <div class="case-cover-frame">
+          <article class="card case-card case-study-card reveal">
+            <div class="case-cover-frame case-cover-media">
               <img src="assets/cases/whatsapp.jpg" alt="WhatsApp Monetization PRD cover" class="case-cover-img" loading="lazy" />
             </div>
-            <div class="case-compact-top">
-              <span class="case-index">03</span>
+            <div class="case-card-body">
               <div class="card-meta">
                 <span class="tag">Monetization</span>
                 <span class="tag">Metrics</span>
               </div>
+              <h3 class="card-title">WhatsApp Monetization</h3>
+              <p class="case-study-summary">Sustainable subscription roadmap balancing revenue goals with user sentiment.</p>
+              <div class="case-card-footer">
+                <button type="button" class="case-overview-btn" data-modal-target="whatsapp">Overview</button>
+                <a href="https://drive.google.com/open?id=183jJWbydeEcCdklYHCD58E2-7s5udq5o" data-config-link="whatsappCaseStudy" target="_blank" rel="noopener noreferrer" class="case-study-cta" aria-label="Read WhatsApp Monetization case study">
+                  Read Case Study <span class="cta-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
-            <h3 class="card-title">WhatsApp Monetization</h3>
-            <p class="case-compact-sub">Sustainable subscriptions balanced with user sentiment.</p>
-          </a>
+          </article>
 
           <!-- Case Study 4: LinkedIn Mentorship Feature -->
-          <a href="https://drive.google.com/file/d/1PoE_Mho-VeE8jFZMggGa7g6l8TPIpVbR/view?usp=sharing" data-config-link="linkedinMentorshipCaseStudy" target="_blank" rel="noopener noreferrer" class="card case-card case-card-compact reveal" aria-label="Open LinkedIn Mentorship Feature case study deck">
-            <div class="case-cover-frame">
+          <article class="card case-card case-study-card reveal">
+            <div class="case-cover-frame case-cover-media">
               <img src="assets/cases/linkedin-mentorship.jpg" alt="LinkedIn Mentorship Feature deck cover" class="case-cover-img" loading="lazy" />
             </div>
-            <div class="case-compact-top">
-              <span class="case-index">04</span>
+            <div class="case-card-body">
               <div class="card-meta">
                 <span class="tag">Design Thinking</span>
                 <span class="tag">Figma</span>
               </div>
+              <h3 class="card-title">LinkedIn Mentorship Feature</h3>
+              <p class="case-study-summary">5-stage Design Thinking, user interviews &amp; Figma mentor-mentee flows.</p>
+              <div class="case-card-footer">
+                <button type="button" class="case-overview-btn" data-modal-target="linkedin-mentorship">Overview</button>
+                <a href="https://drive.google.com/file/d/1PoE_Mho-VeE8jFZMggGa7g6l8TPIpVbR/view?usp=sharing" data-config-link="linkedinMentorshipCaseStudy" target="_blank" rel="noopener noreferrer" class="case-study-cta" aria-label="Read LinkedIn Mentorship Feature case study">
+                  Read Case Study <span class="cta-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
-            <h3 class="card-title">LinkedIn Mentorship Feature</h3>
-            <p class="case-compact-sub">Mentee &amp; mentor discovery, dashboards &amp; Figma prototype.</p>
-          </a>
+          </article>
 
           <!-- Case Study 5: Metaverse in Education -->
-          <a href="https://drive.google.com/file/d/1jgteja4L7YMao6tYRjsnnumt-IrnB6uv/view?usp=sharing" data-config-link="metaverseEducationCaseStudy" target="_blank" rel="noopener noreferrer" class="card case-card case-card-compact reveal" aria-label="Open Metaverse in Education case study deck">
-            <div class="case-cover-frame">
+          <article class="card case-card case-study-card reveal">
+            <div class="case-cover-frame case-cover-media">
               <img src="assets/cases/metaverse-education.jpg" alt="Metaverse in Education deck cover" class="case-cover-img" loading="lazy" />
             </div>
-            <div class="case-compact-top">
-              <span class="case-index">05</span>
+            <div class="case-card-body">
               <div class="card-meta">
                 <span class="tag">Market Research</span>
                 <span class="tag">TAM/SAM/SOM</span>
               </div>
+              <h3 class="card-title">Metaverse in Education</h3>
+              <p class="case-study-summary">$6.4T TAM / $10.66B SAM sizing, competitor analysis &amp; educator personas.</p>
+              <div class="case-card-footer">
+                <button type="button" class="case-overview-btn" data-modal-target="metaverse-education">Overview</button>
+                <a href="https://drive.google.com/file/d/1jgteja4L7YMao6tYRjsnnumt-IrnB6uv/view?usp=sharing" data-config-link="metaverseEducationCaseStudy" target="_blank" rel="noopener noreferrer" class="case-study-cta" aria-label="Read Metaverse in Education case study">
+                  Read Case Study <span class="cta-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
-            <h3 class="card-title">Metaverse in Education</h3>
-            <p class="case-compact-sub">Market sizing, competitor benchmarking &amp; user personas.</p>
-          </a>
+          </article>
         </div>
       </div>
     </section>
@@ -541,51 +571,71 @@
           <h2 class="section-title">Skills</h2>
         </div>
 
-        <div class="card skills-matrix reveal">
-          <div class="skills-row">
-            <h3 class="skills-row-label">Product &amp; Strategy</h3>
-            <div class="pill-wrap">
-              <span class="skill-pill">Product Strategy</span>
-              <span class="skill-pill">6-Phase PLM</span>
-              <span class="skill-pill">PLG &amp; Retention</span>
-              <span class="skill-pill">Roadmap Planning</span>
-              <span class="skill-pill">Agile / Scrum</span>
-              <span class="skill-pill">TAM / SAM / SOM</span>
-            </div>
-          </div>
+        <div class="skills-filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+          <button type="button" class="skills-filter-tab is-active" role="tab" aria-selected="true" aria-controls="skills-grid" data-skill-filter="all">All</button>
+          <button type="button" class="skills-filter-tab" role="tab" aria-selected="false" aria-controls="skills-grid" data-skill-filter="strategy">Product &amp; Strategy</button>
+          <button type="button" class="skills-filter-tab" role="tab" aria-selected="false" aria-controls="skills-grid" data-skill-filter="research">Research &amp; UX</button>
+          <button type="button" class="skills-filter-tab" role="tab" aria-selected="false" aria-controls="skills-grid" data-skill-filter="data">Data &amp; Analytics</button>
+          <button type="button" class="skills-filter-tab" role="tab" aria-selected="false" aria-controls="skills-grid" data-skill-filter="delivery">Delivery &amp; Ops</button>
+        </div>
 
-          <div class="skills-row">
-            <h3 class="skills-row-label">Research &amp; UX</h3>
-            <div class="pill-wrap">
-              <span class="skill-pill">UX Research</span>
-              <span class="skill-pill">Design Thinking</span>
-              <span class="skill-pill">User Personas</span>
-              <span class="skill-pill">Wireframing</span>
-              <span class="skill-pill">Low-Fi Prototyping</span>
+        <div class="skills-groups-grid reveal" id="skills-grid" role="tabpanel">
+          <article class="skills-group-card" data-skill-category="strategy">
+            <div class="skills-group-head">
+              <span class="skills-group-dot" aria-hidden="true"></span>
+              <h3 class="skills-group-title">Product &amp; Strategy</h3>
             </div>
-          </div>
+            <div class="skills-tags-wrap">
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Product Strategy</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>6-Phase PLM</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>PLG &amp; Retention</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Roadmap Planning</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Agile / Scrum</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>TAM / SAM / SOM</span>
+            </div>
+          </article>
 
-          <div class="skills-row">
-            <h3 class="skills-row-label">Data &amp; Analytics</h3>
-            <div class="pill-wrap">
-              <span class="skill-pill">SQL</span>
-              <span class="skill-pill">Data Analysis</span>
-              <span class="skill-pill">Metrics Dashboards</span>
-              <span class="skill-pill">Conversion Metrics</span>
-              <span class="skill-pill">Competitor Benchmarking</span>
+          <article class="skills-group-card" data-skill-category="research">
+            <div class="skills-group-head">
+              <span class="skills-group-dot" aria-hidden="true"></span>
+              <h3 class="skills-group-title">Research &amp; UX</h3>
             </div>
-          </div>
+            <div class="skills-tags-wrap">
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>UX Research</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Design Thinking</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>User Personas</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Wireframing</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Low-Fi Prototyping</span>
+            </div>
+          </article>
 
-          <div class="skills-row">
-            <h3 class="skills-row-label">Delivery &amp; Ops</h3>
-            <div class="pill-wrap">
-              <span class="skill-pill">Cross-Functional Delivery</span>
-              <span class="skill-pill">PRDs &amp; Documentation</span>
-              <span class="skill-pill">API Workflows</span>
-              <span class="skill-pill">Trust &amp; Safety Ops</span>
-              <span class="skill-pill">Root Cause Analysis</span>
+          <article class="skills-group-card" data-skill-category="data">
+            <div class="skills-group-head">
+              <span class="skills-group-dot" aria-hidden="true"></span>
+              <h3 class="skills-group-title">Data &amp; Analytics</h3>
             </div>
-          </div>
+            <div class="skills-tags-wrap">
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>SQL</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Data Analysis</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Metrics Dashboards</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Conversion Metrics</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Competitor Benchmarking</span>
+            </div>
+          </article>
+
+          <article class="skills-group-card" data-skill-category="delivery">
+            <div class="skills-group-head">
+              <span class="skills-group-dot" aria-hidden="true"></span>
+              <h3 class="skills-group-title">Delivery &amp; Ops</h3>
+            </div>
+            <div class="skills-tags-wrap">
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Cross-Functional Delivery</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>PRDs &amp; Documentation</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>API Workflows</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Trust &amp; Safety Ops</span>
+              <span class="skills-tag"><span class="skills-tag-dot" aria-hidden="true"></span>Root Cause Analysis</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -775,6 +825,6 @@
 
   <script src="config.js?v=5"></script>
   <script src="data.js?v=3"></script>
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
