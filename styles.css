@@ -312,7 +312,10 @@ ul {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 52px 0 48px;
+  min-height: calc(100svh - 69px);
+  display: flex;
+  align-items: center;
+  padding: 48px 0 56px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
@@ -2103,7 +2106,7 @@ ul {
   }
 
   .hero {
-    min-height: calc(100svh - 58px);
+    min-height: calc(100svh - 59px);
     display: flex;
     align-items: center;
     padding: 36px 0 44px;
