@@ -4,23 +4,23 @@
 window.PORTFOLIO_DATA = {
   projects: {
     earnbyapps: {
-      eyebrow: "Live Web Product",
+      eyebrow: "Live Mobile App & Web Platform",
       title: "EarnByApps.com",
       linkKey: "earnByApps",
       linkLabel: "Visit EarnByApps.com ↗",
       meta: [
-        { label: "Status", value: "Live Product" },
-        { label: "Focus", value: "Growth & Retention" },
-        { label: "Tech", value: "APIs & SQL Tuning" },
+        { label: "Surfaces", value: "Web + Android APK" },
+        { label: "Growth", value: "1-Way & 2-Way Referrals" },
+        { label: "B2B Goal", value: "Conversion Services" },
       ],
       summary:
-        "End-to-end reward and user engagement platform engineered with a focus on onboarding conversion, automated payout workflows, and reliable peak-traffic performance.",
+        "Two-sided task-reward mobile app and web campaign platform connecting users earning UPI rewards with self-serve campaign creation—designed to scale referral loops and onboard businesses seeking conversion services.",
       highlights: [
-        "Designed and implemented end-to-end features like user onboarding and automated payout tracking to drive growth and retention.",
-        "Integrated third-party APIs to streamline reward distribution and real-time user activity monitoring.",
-        "Optimized database queries to improve platform response time during peak traffic periods.",
+        "Built a two-sided reward and conversion platform—shipping an Android APK (₹20 min. UPI cash-out) for users to complete app, KYC, and review tasks alongside a web portal where anyone can create and launch campaigns.",
+        "Managing manual payout verification and campaign execution end-to-end while actively experimenting with one-way and two-way referral loops to optimize organic user acquisition and activation.",
+        "Structuring the \"To Grow (For Businesses)\" conversion service workflow to onboard partner companies seeking verified app installs, registrations, KYC completions, and user review growth.",
       ],
-      capabilities: ["User Onboarding", "Automated Payouts", "Third-Party API Integration", "SQL & Query Optimization"],
+      capabilities: ["Android App & Web Portal", "Campaign Creation", "1-Way & 2-Way Referrals", "Manual Payout Ops", "B2B Conversion Onboarding"],
     },
     ipopreipo: {
       eyebrow: "Active Product Build",
