@@ -8,6 +8,7 @@ window.PORTFOLIO_CONFIG = {
     earnByApps: "https://earnbyapps.com",
     ipopreipo: "https://ipopreipo.vercel.app",
     grandtest: "https://grandtestt.vercel.app/",
+    simpletoolss: "https://simpletoolss.vercel.app/",
     linkedin: "https://www.linkedin.com/in/aashishguptaa/",
     github: "https://github.com/ashishgupta-products",
     whatsapp: "https://wa.me/918319250462",
