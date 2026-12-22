@@ -294,6 +294,7 @@
 
   // Hybrid project card preview toggle (instant screenshot <-> scaled live iframe)
   const LIVE_FRAME_WIDTH = 1280;
+  const LIVE_LOAD_TIMEOUT_MS = 8000;
 
   function scaleLivePreview(viewport) {
     const iframe = viewport.querySelector(".project-preview-iframe");
@@ -313,6 +314,44 @@
     const liveTitle = liveBtn.getAttribute("data-live-title") || "Live website preview";
     let iframe = null;
     let loadingEl = null;
+    let fallbackEl = null;
+    let liveBarEl = null;
+    let loadTimer = null;
+    let hasFailed = false;
+
+    function clearLoadTimer() {
+      if (loadTimer !== null) {
+        window.clearTimeout(loadTimer);
+        loadTimer = null;
+      }
+    }
+
+    function showStaticView() {
+      clearLoadTimer();
+      liveBtn.setAttribute("aria-pressed", "false");
+      if (labelEl) labelEl.textContent = "Live";
+      if (iframe) iframe.hidden = true;
+      if (loadingEl) loadingEl.hidden = true;
+      if (fallbackEl) fallbackEl.hidden = true;
+      if (liveBarEl) liveBarEl.hidden = true;
+      shotLink.hidden = false;
+    }
+
+    function showFallback() {
+      clearLoadTimer();
+      hasFailed = true;
+      if (loadingEl) loadingEl.hidden = true;
+      if (liveBarEl) liveBarEl.hidden = true;
+      if (iframe) iframe.hidden = true;
+      if (fallbackEl) fallbackEl.hidden = false;
+    }
+
+    function startLoadTimer() {
+      clearLoadTimer();
+      loadTimer = window.setTimeout(() => {
+        showFallback();
+      }, LIVE_LOAD_TIMEOUT_MS);
+    }
 
     if ("ResizeObserver" in window) {
       const ro = new ResizeObserver(() => scaleLivePreview(viewport));
@@ -325,11 +364,7 @@
       const isActive = liveBtn.getAttribute("aria-pressed") === "true";
 
       if (isActive) {
-        liveBtn.setAttribute("aria-pressed", "false");
-        if (labelEl) labelEl.textContent = "Live";
-        if (iframe) iframe.hidden = true;
-        if (loadingEl) loadingEl.hidden = true;
-        shotLink.hidden = false;
+        showStaticView();
         return;
       }
 
@@ -342,18 +377,71 @@
         loadingEl.className = "project-preview-loading";
         loadingEl.textContent = "Loading live site...";
 
+        fallbackEl = document.createElement("div");
+        fallbackEl.className = "project-preview-fallback";
+        fallbackEl.hidden = true;
+
+        const fallbackMsg = document.createElement("p");
+        fallbackMsg.className = "project-preview-fallback-msg";
+        fallbackMsg.textContent = "Live preview couldn't load inside this browser or WebView.";
+
+        const fallbackActions = document.createElement("div");
+        fallbackActions.className = "project-preview-fallback-actions";
+
+        const openLink = document.createElement("a");
+        openLink.className = "project-preview-action-btn primary";
+        openLink.href = liveUrl;
+        openLink.target = "_blank";
+        openLink.rel = "noopener noreferrer";
+        openLink.textContent = "Open live site ↗";
+
+        const backBtn = document.createElement("button");
+        backBtn.type = "button";
+        backBtn.className = "project-preview-action-btn";
+        backBtn.textContent = "View screenshot";
+        backBtn.addEventListener("click", showStaticView);
+
+        fallbackActions.append(openLink, backBtn);
+        fallbackEl.append(fallbackMsg, fallbackActions);
+
+        // Always accessible in Live mode because WebViews may fire `load` on error pages
+        liveBarEl = document.createElement("a");
+        liveBarEl.className = "project-preview-live-bar";
+        liveBarEl.href = liveUrl;
+        liveBarEl.target = "_blank";
+        liveBarEl.rel = "noopener noreferrer";
+        liveBarEl.hidden = true;
+        liveBarEl.textContent = "Open live site ↗";
+
         iframe = document.createElement("iframe");
         iframe.className = "project-preview-iframe";
-        iframe.src = liveUrl;
         iframe.title = liveTitle;
         iframe.loading = "eager";
         iframe.addEventListener("load", () => {
+          clearLoadTimer();
           if (loadingEl) loadingEl.hidden = true;
+          if (!hasFailed && liveBtn.getAttribute("aria-pressed") === "true") {
+            if (liveBarEl) liveBarEl.hidden = false;
+          }
         });
+        iframe.addEventListener("error", showFallback);
+        iframe.src = liveUrl;
 
-        viewport.append(loadingEl, iframe);
+        viewport.append(loadingEl, fallbackEl, liveBarEl, iframe);
+        startLoadTimer();
+      } else if (hasFailed) {
+        hasFailed = false;
+        fallbackEl.hidden = true;
+        loadingEl.hidden = false;
+        liveBarEl.hidden = true;
+        iframe.hidden = false;
+        iframe.src = liveUrl;
+        startLoadTimer();
       } else {
         iframe.hidden = false;
+        if (loadingEl && loadingEl.hidden && liveBarEl) {
+          liveBarEl.hidden = false;
+        }
       }
 
       scaleLivePreview(viewport);

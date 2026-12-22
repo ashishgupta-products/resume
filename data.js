@@ -66,17 +66,18 @@ window.PORTFOLIO_DATA = {
       linkKey: "simpletoolss",
       linkLabel: "Open simpletoolss.vercel.app ↗",
       meta: [
-        { label: "Coverage", value: "547 Tools · 12 Modules" },
+        { label: "Coverage", value: "562 Tools · 12+ Categories" },
+        { label: "Localization", value: "23 Languages (incl. RTL)" },
         { label: "Privacy", value: "100% Client-Side" },
-        { label: "UX", value: "Auto-Routing Input Bay" },
       ],
       summary:
-        "Privacy-first local utility workbench delivering 547 browser-native tools across images, PDFs, data, code, security, and media with zero server uploads.",
+        "Privacy-first local utility workbench delivering 562 browser-native tools across images, PDFs, audio, video, data, code, and security in 23 languages—with zero server uploads.",
       highlights: [
-        "Built a 547-tool browser workbench spanning 12+ categories (Images, PDF, Data, Developer, Security, Media, etc.) running 100% locally with zero server uploads or telemetry.",
-        "Designed an auto-routing Input Bay supporting drag-and-drop or Ctrl+V paste for images, PDFs, ZIPs, CSV, JSON, and URLs alongside Ctrl+K quick search and on-device Recent Files.",
+        "Built a 562-tool browser workbench spanning 12+ categories (Images, PDF, Data, Developer, Security, Media, and an ATS Career Resume Studio) running 100% locally with zero uploads.",
+        "Designed a universal Drop Action Picker modal supporting drag-and-drop or Ctrl+V paste (files, text, URLs, screenshots), Ctrl+K quick search, mobile bottom nav, and 23-language i18n (including RTL & regional Indian languages).",
+        "Added a Google Sheets-backed ad-free sponsor/partner module with stale-while-revalidate caching, Buy Me a Coffee support integration, and lightweight cookie-free event tracking.",
       ],
-      capabilities: ["547 Local Tools", "Zero-Upload Privacy", "Auto-Routing Input Bay", "PDF & Image Studios", "CSV / JSON Workbench"],
+      capabilities: ["562 Local Tools", "23-Language i18n", "Drop Action Picker", "Sheets-Backed Sponsors", "Mobile Tools Sheet"],
     },
   },
   caseStudies: {
