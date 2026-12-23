@@ -123,7 +123,7 @@ window.PORTFOLIO_DATA = {
         { label: "Focus", value: "Acquisition & Retention" },
       ],
       summary:
-        "A Product-Led Growth (PLG) strategy and product roadmap informed by in-depth market analysis, identifying high-impact growth levers tailored for the Indian music streaming market.",
+        "Turning free listeners into loyal subscribers across India's competitive music streaming market.",
       highlights: [
         "Designed a Product-Led Growth (PLG) strategy and roadmap using in-depth market analysis.",
         "Identified high-impact acquisition and retention levers tailored for the Indian music streaming market.",
