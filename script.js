@@ -77,7 +77,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
@@ -88,21 +88,37 @@
   const sections = document.querySelectorAll("main section[id]");
   const navLinks = document.querySelectorAll(".nav-link");
 
+  function setActiveNav(id) {
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+    });
+  }
+
   if ("IntersectionObserver" in window && sections.length && navLinks.length) {
     const navObserver = new IntersectionObserver(
       (entries) => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+          setActiveNav(sections[sections.length - 1].getAttribute("id"));
+          return;
+        }
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute("id");
-          navLinks.forEach((link) => {
-            const matches = link.getAttribute("href") === `#${id}`;
-            link.classList.toggle("active", matches);
-          });
+          setActiveNav(entry.target.getAttribute("id"));
         });
       },
       { rootMargin: "-35% 0px -55% 0px" }
     );
     sections.forEach((section) => navObserver.observe(section));
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+          setActiveNav(sections[sections.length - 1].getAttribute("id"));
+        }
+      },
+      { passive: true }
+    );
   }
 
   // Copy-to-clipboard buttons

@@ -2119,8 +2119,8 @@ ul {
 /* Reveal Animations */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.48s ease, transform 0.48s ease;
+  transform: translateY(10px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
 }
 
 .reveal.is-visible {
