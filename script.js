@@ -275,48 +275,211 @@
     });
   }
 
-  // Play Resume audio intro modal
+  // Play Resume 2-part audio intro (show portrait in Part 1, hide & guide site in Part 2)
   const playResumeBtn = document.getElementById("play-resume-btn");
-  const introModal = document.getElementById("intro-player-modal");
-  const introModalClose = document.getElementById("intro-modal-close");
-  const introAudio = document.getElementById("intro-audio");
+  const heroPortraitImg = document.getElementById("hero-portrait-img");
+  const heroIntroAudio = document.getElementById("hero-intro-audio");
+  const playBtnLabel = playResumeBtn ? playResumeBtn.querySelector("span") : null;
+  let introPart = 1;
+  let lastCueIndex = -1;
+  let activeGuideEl = null;
 
-  function closeIntroModal() {
-    if (!introModal) return;
-    if (introAudio) {
-      introAudio.pause();
-      introAudio.currentTime = 0;
+  const guideCursor = document.createElement("div");
+  guideCursor.className = "audio-guide-cursor";
+  guideCursor.setAttribute("aria-hidden", "true");
+  document.body.appendChild(guideCursor);
+
+  const timelineBar = document.createElement("div");
+  timelineBar.className = "audio-timeline-bar";
+  timelineBar.innerHTML = `
+    <button type="button" class="audio-tl-btn" id="audio-tl-toggle" aria-label="Pause audio">❚❚</button>
+    <span class="audio-tl-part" id="audio-tl-part">Part 1</span>
+    <input type="range" class="audio-tl-range" id="audio-tl-range" min="0" max="100" value="0" step="0.1" aria-label="Audio timeline" />
+    <span class="audio-tl-time" id="audio-tl-time">0:00 / 0:00</span>
+    <button type="button" class="audio-tl-btn is-ghost" id="audio-tl-stop" aria-label="Stop audio">✕</button>
+  `;
+  document.body.appendChild(timelineBar);
+
+  const tlToggle = document.getElementById("audio-tl-toggle");
+  const tlPart = document.getElementById("audio-tl-part");
+  const tlRange = document.getElementById("audio-tl-range");
+  const tlTime = document.getElementById("audio-tl-time");
+  const tlStop = document.getElementById("audio-tl-stop");
+
+  function fmtTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
+  }
+
+  function updateTimelineUI() {
+    if (!heroIntroAudio || !tlRange || !tlTime || !tlPart || !tlToggle) return;
+    const dur = heroIntroAudio.duration || 0;
+    const cur = heroIntroAudio.currentTime || 0;
+    tlPart.textContent = introPart === 1 ? "Part 1 · Intro" : "Part 2 · Tour";
+    tlToggle.textContent = heroIntroAudio.paused ? "▶" : "❚❚";
+    tlRange.max = dur > 0 ? dur : 100;
+    tlRange.value = cur;
+    tlTime.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+  }
+
+  const PART2_CUES = [
+    { time: 0, selector: "#experience .timeline-item:nth-child(1) .timeline-card" },
+    { time: 30, selector: "#experience .timeline-item:nth-child(2) .timeline-card" },
+    { time: 49, selector: "#experience .timeline-item:nth-child(3) .timeline-card" },
+    { time: 68, selector: "#experience .timeline-item:nth-child(4) .timeline-card" },
+    { time: 86, selector: "#projects" },
+    { time: 91, selector: "#projects .project-card:nth-child(1)" },
+    { time: 107, selector: "#projects .project-card:nth-child(2)" },
+    { time: 126, selector: "#projects .project-card:nth-child(3)" },
+    { time: 146, selector: "#projects .project-card:nth-child(4)" },
+    { time: 158, selector: "#projects .project-card:nth-child(5)" },
+    { time: 172, selector: "#case-studies" },
+    { time: 179, selector: "#case-studies .case-card:nth-child(1)" },
+    { time: 194, selector: "#case-studies .case-card:nth-child(2)" },
+    { time: 208, selector: "#case-studies .case-card:nth-child(3)" },
+    { time: 221, selector: "#case-studies .case-card:nth-child(4)" },
+    { time: 236, selector: "#case-studies .case-card:nth-child(5)" },
+    { time: 258, selector: "#skills" },
+    { time: 268, selector: "#tools" },
+    { time: 275, selector: "#education" },
+    { time: 281, selector: "#certifications" },
+    { time: 292, selector: ".nav-resume-btn, #about" },
+    { time: 295, selector: ".contact-icon-btn" },
+  ];
+
+  function clearGuideState() {
+    lastCueIndex = -1;
+    guideCursor.classList.remove("is-visible");
+    if (activeGuideEl) {
+      activeGuideEl.classList.remove("audio-guide-active");
+      activeGuideEl = null;
     }
-    introModal.hidden = true;
-    document.body.style.overflow = "";
-    if (playResumeBtn) playResumeBtn.focus();
   }
 
-  if (playResumeBtn && introModal) {
+  function pointCursorAt(el) {
+    if (!el) return;
+    if (activeGuideEl && activeGuideEl !== el) {
+      activeGuideEl.classList.remove("audio-guide-active");
+    }
+    activeGuideEl = el;
+    el.classList.add("audio-guide-active");
+    const expandBtn = el.querySelector(".timeline-expand-btn");
+    if (expandBtn && expandBtn.getAttribute("aria-expanded") === "false") {
+      expandBtn.click();
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    window.setTimeout(() => {
+      if (introPart !== 2) return;
+      const rect = el.getBoundingClientRect();
+      const x = Math.max(16, Math.min(window.innerWidth - 36, rect.left + Math.min(rect.width * 0.25, 80)));
+      const y = Math.max(76, Math.min(window.innerHeight - 36, rect.top + Math.min(rect.height * 0.25, 48)));
+      guideCursor.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+      guideCursor.classList.add("is-visible");
+    }, 320);
+  }
+
+  function setPortraitVisible(visible) {
+    if (!heroPortraitImg) return;
+    heroPortraitImg.hidden = !visible;
+    heroPortraitImg.style.display = visible ? "" : "none";
+  }
+
+  function stopHeroIntro() {
+    if (!heroIntroAudio || !playResumeBtn) return;
+    heroIntroAudio.pause();
+    heroIntroAudio.currentTime = 0;
+    introPart = 1;
+    clearGuideState();
+    timelineBar.classList.remove("is-visible");
+    heroIntroAudio.src = "assets/ashish-intro-part1.mp3";
+    setPortraitVisible(true);
+    playResumeBtn.setAttribute("aria-pressed", "false");
+    if (playBtnLabel) playBtnLabel.textContent = "Play Resume";
+    updateTimelineUI();
+  }
+
+  if (playResumeBtn && heroIntroAudio) {
+    heroIntroAudio.src = "assets/ashish-intro-part1.mp3";
+
     playResumeBtn.addEventListener("click", () => {
-      introModal.hidden = false;
-      document.body.style.overflow = "hidden";
-      if (introAudio) {
-        introAudio.play().catch(() => {});
+      const isPlaying = playResumeBtn.getAttribute("aria-pressed") === "true";
+      if (isPlaying) {
+        stopHeroIntro();
+        return;
       }
-      if (introModalClose) introModalClose.focus();
+      introPart = 1;
+      clearGuideState();
+      heroIntroAudio.src = "assets/ashish-intro-part1.mp3";
+      setPortraitVisible(true);
+      playResumeBtn.setAttribute("aria-pressed", "true");
+      if (playBtnLabel) playBtnLabel.textContent = "Stop Audio";
+      timelineBar.classList.add("is-visible");
+      heroIntroAudio.play().catch(() => {});
+      updateTimelineUI();
     });
-  }
 
-  if (introModalClose) {
-    introModalClose.addEventListener("click", closeIntroModal);
-  }
+    if (tlToggle) {
+      tlToggle.addEventListener("click", () => {
+        if (heroIntroAudio.paused) {
+          heroIntroAudio.play().catch(() => {});
+        } else {
+          heroIntroAudio.pause();
+        }
+        updateTimelineUI();
+      });
+    }
 
-  if (introModal) {
-    introModal.addEventListener("click", (event) => {
-      if (event.target === introModal) closeIntroModal();
+    if (tlStop) {
+      tlStop.addEventListener("click", stopHeroIntro);
+    }
+
+    if (tlRange) {
+      tlRange.addEventListener("input", () => {
+        heroIntroAudio.currentTime = Number(tlRange.value) || 0;
+        updateTimelineUI();
+      });
+    }
+
+    heroIntroAudio.addEventListener("loadedmetadata", updateTimelineUI);
+    heroIntroAudio.addEventListener("play", updateTimelineUI);
+    heroIntroAudio.addEventListener("pause", updateTimelineUI);
+
+    heroIntroAudio.addEventListener("timeupdate", () => {
+      updateTimelineUI();
+      if (introPart !== 2) return;
+      const t = heroIntroAudio.currentTime;
+      let idx = -1;
+      for (let i = 0; i < PART2_CUES.length; i++) {
+        if (t >= PART2_CUES[i].time) idx = i;
+      }
+      if (idx !== -1 && idx !== lastCueIndex) {
+        lastCueIndex = idx;
+        const target = document.querySelector(PART2_CUES[idx].selector);
+        pointCursorAt(target);
+      }
+    });
+
+    heroIntroAudio.addEventListener("ended", () => {
+      if (introPart === 1) {
+        introPart = 2;
+        lastCueIndex = 0;
+        setPortraitVisible(false);
+        const firstTarget = document.querySelector(PART2_CUES[0].selector);
+        pointCursorAt(firstTarget);
+        heroIntroAudio.src = "assets/ashish-intro-part2.mp3";
+        heroIntroAudio.play().catch(() => {});
+      } else {
+        stopHeroIntro();
+      }
     });
   }
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       if (modal && !modal.hidden) closeModal();
-      if (introModal && !introModal.hidden) closeIntroModal();
       setMobileNav(false);
     }
   });
