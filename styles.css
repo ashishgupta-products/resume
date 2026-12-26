@@ -617,8 +617,8 @@ ul {
 /* Grids */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .project-card,
@@ -1985,6 +1985,64 @@ ul {
   display: grid;
   place-items: center;
   padding: 20px;
+}
+
+.hero-portrait-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 300px;
+}
+
+.hero-play-btn {
+  position: relative;
+  z-index: 2;
+  margin-top: -18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+
+.intro-modal-dialog {
+  max-width: 440px;
+}
+
+.intro-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.intro-modal-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.intro-modal-caption {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.intro-audio-player {
+  width: 100%;
+  margin-top: 4px;
 }
 
 .modal-backdrop[hidden] {

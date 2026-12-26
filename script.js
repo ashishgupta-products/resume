@@ -275,9 +275,48 @@
     });
   }
 
+  // Play Resume audio intro modal
+  const playResumeBtn = document.getElementById("play-resume-btn");
+  const introModal = document.getElementById("intro-player-modal");
+  const introModalClose = document.getElementById("intro-modal-close");
+  const introAudio = document.getElementById("intro-audio");
+
+  function closeIntroModal() {
+    if (!introModal) return;
+    if (introAudio) {
+      introAudio.pause();
+      introAudio.currentTime = 0;
+    }
+    introModal.hidden = true;
+    document.body.style.overflow = "";
+    if (playResumeBtn) playResumeBtn.focus();
+  }
+
+  if (playResumeBtn && introModal) {
+    playResumeBtn.addEventListener("click", () => {
+      introModal.hidden = false;
+      document.body.style.overflow = "hidden";
+      if (introAudio) {
+        introAudio.play().catch(() => {});
+      }
+      if (introModalClose) introModalClose.focus();
+    });
+  }
+
+  if (introModalClose) {
+    introModalClose.addEventListener("click", closeIntroModal);
+  }
+
+  if (introModal) {
+    introModal.addEventListener("click", (event) => {
+      if (event.target === introModal) closeIntroModal();
+    });
+  }
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       if (modal && !modal.hidden) closeModal();
+      if (introModal && !introModal.hidden) closeIntroModal();
       setMobileNav(false);
     }
   });

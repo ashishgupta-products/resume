@@ -12,7 +12,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=45" />
+  <link rel="stylesheet" href="styles.css?v=48" />
 </head>
 
 <body id="top">
@@ -109,10 +109,19 @@
           </div>
 
           <div class="hero-portrait-wrap reveal">
-            <div class="hero-portrait-card">
-              <div class="hero-portrait-inner">
-                <img src="assets/ashish-gupta.jpg?v=3" alt="Ashish Gupta portrait" class="hero-portrait-img" />
+            <div class="hero-portrait-stack">
+              <div class="hero-portrait-card">
+                <div class="hero-portrait-inner">
+                  <img src="assets/ashish-gupta.jpg?v=3" alt="Ashish Gupta portrait" class="hero-portrait-img" />
+                </div>
               </div>
+
+              <button type="button" class="btn btn-primary hero-play-btn" id="play-resume-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <span>Play Resume</span>
+              </button>
             </div>
           </div>
         </div>
@@ -155,7 +164,59 @@
             </div>
           </article>
 
-          <!-- Project 2: ipopreipo.vercel.app -->
+          <!-- Project 2: SimpleTools / Jellykit -->
+          <article class="card project-card project-preview-frame reveal">
+            <div class="browser-bar">
+              <div class="browser-bar-left">
+                <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <a href="https://simpletoolss.vercel.app/" data-config-link="simpletoolss" target="_blank"
+                  rel="noopener noreferrer" class="browser-url" aria-label="Open simpletoolss.vercel.app in a new tab">
+                  simpletoolss.vercel.app
+                </a>
+              </div>
+              <button type="button" class="preview-live-btn" data-live-url="https://simpletoolss.vercel.app/"
+                data-live-title="Jellykit Local Utility Workbench live preview" aria-pressed="false">
+                <span class="live-btn-dot" aria-hidden="true"></span>
+                <span class="live-btn-label">Live</span>
+              </button>
+            </div>
+            <div class="project-preview-viewport">
+              <a href="https://simpletoolss.vercel.app/" data-config-link="simpletoolss" target="_blank"
+                rel="noopener noreferrer" class="project-preview-shot-link"
+                aria-label="Open simpletoolss.vercel.app homepage in a new tab">
+                <img src="assets/projects/simpletoolss-home.png?v=2" alt="Jellykit Local Utility Workbench homepage preview"
+                  class="project-preview-img" width="1280" height="800" />
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 3: JobFinder -->
+          <article class="card project-card project-preview-frame reveal">
+            <div class="browser-bar">
+              <div class="browser-bar-left">
+                <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <a href="https://personaljobfinder.vercel.app/" data-config-link="personaljobfinder" target="_blank"
+                  rel="noopener noreferrer" class="browser-url" aria-label="Open personaljobfinder.vercel.app in a new tab">
+                  personaljobfinder.vercel.app
+                </a>
+              </div>
+              <button type="button" class="preview-live-btn" data-live-url="https://personaljobfinder.vercel.app/"
+                data-live-title="JobFinder Direct Role Discovery live preview" aria-pressed="false">
+                <span class="live-btn-dot" aria-hidden="true"></span>
+                <span class="live-btn-label">Live</span>
+              </button>
+            </div>
+            <div class="project-preview-viewport">
+              <a href="https://personaljobfinder.vercel.app/" data-config-link="personaljobfinder" target="_blank"
+                rel="noopener noreferrer" class="project-preview-shot-link"
+                aria-label="Open personaljobfinder.vercel.app homepage in a new tab">
+                <img src="assets/projects/personaljobfinder-home.png" alt="JobFinder Direct Role Discovery homepage preview"
+                  class="project-preview-img" width="1280" height="800" />
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 4: ipopreipo.vercel.app -->
           <article class="card project-card project-preview-frame reveal">
             <div class="browser-bar">
               <div class="browser-bar-left">
@@ -181,7 +242,7 @@
             </div>
           </article>
 
-          <!-- Project 3: GrandTest -->
+          <!-- Project 5: GrandTest -->
           <article class="card project-card project-preview-frame reveal">
             <div class="browser-bar">
               <div class="browser-bar-left">
@@ -202,32 +263,6 @@
                 rel="noopener noreferrer" class="project-preview-shot-link"
                 aria-label="Open grandtestt.vercel.app homepage in a new tab">
                 <img src="assets/projects/grandtest-home.png" alt="GrandTest homepage preview"
-                  class="project-preview-img" width="1280" height="800" />
-              </a>
-            </div>
-          </article>
-
-          <!-- Project 4: SimpleTools / Jellykit -->
-          <article class="card project-card project-preview-frame reveal">
-            <div class="browser-bar">
-              <div class="browser-bar-left">
-                <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <a href="https://simpletoolss.vercel.app/" data-config-link="simpletoolss" target="_blank"
-                  rel="noopener noreferrer" class="browser-url" aria-label="Open simpletoolss.vercel.app in a new tab">
-                  simpletoolss.vercel.app
-                </a>
-              </div>
-              <button type="button" class="preview-live-btn" data-live-url="https://simpletoolss.vercel.app/"
-                data-live-title="Jellykit Local Utility Workbench live preview" aria-pressed="false">
-                <span class="live-btn-dot" aria-hidden="true"></span>
-                <span class="live-btn-label">Live</span>
-              </button>
-            </div>
-            <div class="project-preview-viewport">
-              <a href="https://simpletoolss.vercel.app/" data-config-link="simpletoolss" target="_blank"
-                rel="noopener noreferrer" class="project-preview-shot-link"
-                aria-label="Open simpletoolss.vercel.app homepage in a new tab">
-                <img src="assets/projects/simpletoolss-home.png?v=2" alt="Jellykit Local Utility Workbench homepage preview"
                   class="project-preview-img" width="1280" height="800" />
               </a>
             </div>
@@ -717,12 +752,35 @@
     </div>
   </div>
 
+  <!-- Audio Intro Modal (Play Resume) -->
+  <div class="modal-backdrop" id="intro-player-modal" hidden role="dialog" aria-modal="true" aria-labelledby="intro-modal-title">
+    <div class="modal-dialog intro-modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow">Audio Intro</span>
+          <h3 class="modal-title" id="intro-modal-title">Ashish Gupta</h3>
+        </div>
+        <button type="button" class="modal-close" id="intro-modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="intro-modal-body">
+        <img src="assets/ashish-gupta.jpg" alt="Ashish Gupta" class="intro-modal-avatar" width="76" height="76" />
+        <p class="intro-modal-caption">Product Operations, Analytics &amp; APM · EdTech, Gaming (Trust &amp; Safety) &amp; AdTech</p>
+        <audio id="intro-audio" class="intro-audio-player" controls preload="metadata" src="assets/ashish-intro.mp3"></audio>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="config.js?v=6"></script>
   <script src="data.js?v=6"></script>
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 
 </html>

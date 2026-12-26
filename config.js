@@ -9,6 +9,7 @@ window.PORTFOLIO_CONFIG = {
     ipopreipo: "https://ipopreipo.vercel.app",
     grandtest: "https://grandtestt.vercel.app/",
     simpletoolss: "https://simpletoolss.vercel.app/",
+    personaljobfinder: "https://personaljobfinder.vercel.app/",
     linkedin: "https://www.linkedin.com/in/aashishguptaa/",
     github: "https://github.com/ashishgupta-products",
     whatsapp: "https://wa.me/918319250462",

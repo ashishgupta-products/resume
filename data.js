@@ -79,6 +79,25 @@ window.PORTFOLIO_DATA = {
       ],
       capabilities: ["562 Local Tools", "23-Language i18n", "Drop Action Picker", "Sheets-Backed Sponsors", "Mobile Tools Sheet"],
     },
+    personaljobfinder: {
+      eyebrow: "Active Product Build",
+      title: "JobFinder — Direct Role Discovery & Founder Outreach",
+      linkKey: "personaljobfinder",
+      linkLabel: "Open personaljobfinder.vercel.app ↗",
+      meta: [
+        { label: "Status", value: "Live Build" },
+        { label: "Sources", value: "LinkedIn, ATS & Startup Boards" },
+        { label: "Outreach", value: "Gmail Drafts, Sheets & WhatsApp" },
+      ],
+      summary:
+        "Multi-tenant job discovery and founder outreach workspace that parses resumes, monitors startup & ATS job boards, resolves MX-checked hiring contacts, and prepares ready-to-send Gmail drafts.",
+      highlights: [
+        "Built PDF/DOCX resume intake and multi-board monitoring across LinkedIn, Internshala, Naukri, Wellfound, YC/HN threads, and ATS career pages.",
+        "Implemented automated company and contact enrichment crawling job descriptions and JSON-LD to resolve founder names, MX-checked emails, LinkedIn links, and WhatsApp numbers.",
+        "Delivered zero-API-key outreach automation generating personalized Gmail Drafts (via IMAP), Google Sheets row sync, and WhatsApp messaging.",
+      ],
+      capabilities: ["Resume Parsing", "Multi-Board Discovery", "Contact Enrichment", "Gmail & Sheets Sync"],
+    },
   },
   caseStudies: {
     arani: {
