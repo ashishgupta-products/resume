@@ -285,6 +285,27 @@
   let lastCueIndex = -1;
   let activeGuideEl = null;
   let isSeeking = false;
+  let wakeLock = null;
+
+  async function requestWakeLock() {
+    if (!("wakeLock" in navigator) || wakeLock) return;
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    } catch (_) {}
+  }
+
+  function releaseWakeLock() {
+    if (!wakeLock) return;
+    wakeLock.release().catch(() => {});
+    wakeLock = null;
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && playResumeBtn && playResumeBtn.getAttribute("aria-pressed") === "true") {
+      requestWakeLock();
+    }
+  });
 
   function activeMedia() {
     return introPart === 1 ? heroIntroVideo : heroIntroAudio;
@@ -370,7 +391,9 @@
     { time: 275, selector: "#education", caption: "B.Tech in Computer Science & Engineering (8.2 CGPA)." },
     { time: 281, selector: "#certifications", caption: "Certifications in Product Management, Digital Marketing & DSA." },
     { time: 292, selector: ".nav-resume-btn, #about", caption: "Download or view my resume right from this page." },
-    { time: 295, selector: ".contact-icon-btn", caption: "Let's connect over Email, LinkedIn, or WhatsApp!" },
+    { time: 296, selector: 'a[href^="mailto:"]', caption: "Let's connect over Email..." },
+    { time: 297.5, selector: 'a[data-config-link="linkedin"]', caption: "LinkedIn..." },
+    { time: 299, selector: 'a[data-config-link="whatsapp"]', caption: "or WhatsApp!" },
   ];
 
   let activeBulletEl = null;
@@ -451,10 +474,12 @@
     }
     introPart = 1;
     clearGuideState();
+    releaseWakeLock();
     timelineBar.classList.remove("is-visible");
     setVideoVisible(false);
     setPortraitVisible(true);
     playResumeBtn.setAttribute("aria-pressed", "false");
+    playResumeBtn.style.display = "";
     if (playBtnLabel) playBtnLabel.textContent = "Play";
     updateTimelineUI();
   }
@@ -470,7 +495,9 @@
       clearGuideState();
       setPortraitVisible(false);
       setVideoVisible(true);
+      requestWakeLock();
       playResumeBtn.setAttribute("aria-pressed", "true");
+      playResumeBtn.style.display = "none";
       if (playBtnLabel) playBtnLabel.textContent = "Stop";
       timelineBar.classList.add("is-visible");
       heroIntroVideo.play().catch(() => { });
@@ -501,7 +528,7 @@
           heroIntroVideo.pause();
           introPart = 2;
           setVideoVisible(false);
-          setPortraitVisible(false);
+          setPortraitVisible(true);
         }
         lastCueIndex = -1;
         heroIntroAudio.currentTime = jumpSec;
@@ -537,7 +564,7 @@
       introPart = 2;
       lastCueIndex = 0;
       setVideoVisible(false);
-      setPortraitVisible(false);
+      setPortraitVisible(true);
       const firstTarget = document.querySelector(PART2_CUES[0].selector);
       pointCursorAt(firstTarget, PART2_CUES[0]);
       heroIntroAudio.currentTime = 0;
