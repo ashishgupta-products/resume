@@ -295,11 +295,22 @@
   guideCursor.setAttribute("aria-hidden", "true");
   document.body.appendChild(guideCursor);
 
+  const captionPill = document.createElement("div");
+  captionPill.className = "audio-caption-pill";
+  captionPill.setAttribute("aria-live", "polite");
+  document.body.appendChild(captionPill);
+
   const timelineBar = document.createElement("div");
   timelineBar.className = "audio-timeline-bar";
   timelineBar.innerHTML = `
     <button type="button" class="audio-tl-btn" id="audio-tl-toggle" aria-label="Pause audio">❚❚</button>
     <span class="audio-tl-part" id="audio-tl-part">Part 1</span>
+    <div class="audio-jump-pills" aria-label="Jump to section">
+      <button type="button" class="audio-jump-chip" data-jump="0">Exp</button>
+      <button type="button" class="audio-jump-chip" data-jump="86">Projects</button>
+      <button type="button" class="audio-jump-chip" data-jump="172">Cases</button>
+      <button type="button" class="audio-jump-chip" data-jump="258">Skills</button>
+    </div>
     <input type="range" class="audio-tl-range" id="audio-tl-range" min="0" max="100" value="0" step="0.1" aria-label="Audio timeline" />
     <span class="audio-tl-time" id="audio-tl-time">0:00 / 0:00</span>
     <button type="button" class="audio-tl-btn is-ghost" id="audio-tl-stop" aria-label="Stop audio">✕</button>
@@ -334,49 +345,75 @@
   }
 
   const PART2_CUES = [
-    { time: 0, selector: "#experience .timeline-item:nth-child(1) .timeline-card" },
-    { time: 30, selector: "#experience .timeline-item:nth-child(2) .timeline-card" },
-    { time: 49, selector: "#experience .timeline-item:nth-child(3) .timeline-card" },
-    { time: 68, selector: "#experience .timeline-item:nth-child(4) .timeline-card" },
-    { time: 86, selector: "#projects" },
-    { time: 91, selector: "#projects .project-card:nth-child(1)" },
-    { time: 107, selector: "#projects .project-card:nth-child(2)" },
-    { time: 126, selector: "#projects .project-card:nth-child(3)" },
-    { time: 146, selector: "#projects .project-card:nth-child(4)" },
-    { time: 158, selector: "#projects .project-card:nth-child(5)" },
-    { time: 172, selector: "#case-studies" },
-    { time: 179, selector: "#case-studies .case-card:nth-child(1)" },
-    { time: 194, selector: "#case-studies .case-card:nth-child(2)" },
-    { time: 208, selector: "#case-studies .case-card:nth-child(3)" },
-    { time: 221, selector: "#case-studies .case-card:nth-child(4)" },
-    { time: 236, selector: "#case-studies .case-card:nth-child(5)" },
-    { time: 258, selector: "#skills" },
-    { time: 268, selector: "#tools" },
-    { time: 275, selector: "#education" },
-    { time: 281, selector: "#certifications" },
-    { time: 292, selector: ".nav-resume-btn, #about" },
-    { time: 295, selector: ".contact-icon-btn" },
+    { time: 0, selector: "#experience .timeline-item:nth-child(1) .timeline-card", bullet: 0, caption: "PrepLadder (EdTech): Translating user feedback & bugs into PRDs." },
+    { time: 15, selector: "#experience .timeline-item:nth-child(1) .timeline-card", bullet: 1, caption: "Recognized as Top Bug Hunter & optimized resolution workflows." },
+    { time: 30, selector: "#experience .timeline-item:nth-child(2) .timeline-card", bullet: 0, caption: "Ionizer (Roblox Gaming): Forensic analysis for Trust & Safety." },
+    { time: 41, selector: "#experience .timeline-item:nth-child(2) .timeline-card", bullet: 1, caption: "Streamlined account recovery & identity verification flows." },
+    { time: 49, selector: "#experience .timeline-item:nth-child(3) .timeline-card", bullet: 0, caption: "GreedyGame Media: Reduced turnaround time by 20% across teams." },
+    { time: 59, selector: "#experience .timeline-item:nth-child(3) .timeline-card", bullet: 1, caption: "Turned SDK & integration feedback into product improvements." },
+    { time: 68, selector: "#experience .timeline-item:nth-child(4) .timeline-card", bullet: 0, caption: "Masai School: Identified 50+ high-potential hiring partners/month." },
+    { time: 79, selector: "#experience .timeline-item:nth-child(4) .timeline-card", bullet: 1, caption: "Analyzed funnel conversion metrics to sharpen ICP targeting." },
+    { time: 86, selector: "#projects", caption: "5 Live Web Products shipped end-to-end." },
+    { time: 91, selector: "#projects .project-card:nth-child(1)", caption: "EarnByApps: Conversion & referral platform with Android app." },
+    { time: 107, selector: "#projects .project-card:nth-child(2)", caption: "Jellykit: 560+ local browser tools across 23 languages." },
+    { time: 126, selector: "#projects .project-card:nth-child(3)", caption: "Jobser: Direct job-hunting & outreach workspace." },
+    { time: 146, selector: "#projects .project-card:nth-child(4)", caption: "IPO & Pre-IPO Intelligence: Fintech research platform." },
+    { time: 158, selector: "#projects .project-card:nth-child(5)", caption: "GrandTest: Medical exam prep with live percentile rankings." },
+    { time: 172, selector: "#case-studies", caption: "5 Product Management Case Studies." },
+    { time: 179, selector: "#case-studies .case-card:nth-child(1)", caption: "Arani Marketplace: 6-phase PLM & Figma prototypes." },
+    { time: 194, selector: "#case-studies .case-card:nth-child(2)", caption: "Amazon Music India: Product-led growth & retention roadmap." },
+    { time: 208, selector: "#case-studies .case-card:nth-child(3)", caption: "WhatsApp Monetization: Subscription PRD & guardrail metrics." },
+    { time: 221, selector: "#case-studies .case-card:nth-child(4)", caption: "LinkedIn Mentorship: 5-stage design thinking & prototypes." },
+    { time: 236, selector: "#case-studies .case-card:nth-child(5)", caption: "Metaverse in Education: TAM/SAM/SOM & competitive benchmarking." },
+    { time: 258, selector: "#skills", caption: "Skills: Product strategy, UX research, SQL & API workflows." },
+    { time: 268, selector: "#tools", caption: "Tools: Figma, Jira, Notion, GA, Excel, Postman, GitHub, Vercel." },
+    { time: 275, selector: "#education", caption: "B.Tech in Computer Science & Engineering (8.2 CGPA)." },
+    { time: 281, selector: "#certifications", caption: "Certifications in Product Management, Digital Marketing & DSA." },
+    { time: 292, selector: ".nav-resume-btn, #about", caption: "Download or view my resume right from this page." },
+    { time: 295, selector: ".contact-icon-btn", caption: "Let's connect over Email, LinkedIn, or WhatsApp!" },
   ];
+
+  let activeBulletEl = null;
 
   function clearGuideState() {
     lastCueIndex = -1;
     guideCursor.classList.remove("is-visible");
+    captionPill.classList.remove("is-visible");
     if (activeGuideEl) {
       activeGuideEl.classList.remove("audio-guide-active");
       activeGuideEl = null;
     }
+    if (activeBulletEl) {
+      activeBulletEl.classList.remove("audio-bullet-active");
+      activeBulletEl = null;
+    }
   }
 
-  function pointCursorAt(el) {
+  function pointCursorAt(el, cue) {
     if (!el) return;
     if (activeGuideEl && activeGuideEl !== el) {
       activeGuideEl.classList.remove("audio-guide-active");
+    }
+    if (activeBulletEl) {
+      activeBulletEl.classList.remove("audio-bullet-active");
+      activeBulletEl = null;
     }
     activeGuideEl = el;
     el.classList.add("audio-guide-active");
     const expandBtn = el.querySelector(".timeline-expand-btn");
     if (expandBtn && expandBtn.getAttribute("aria-expanded") === "false") {
       expandBtn.click();
+    }
+    if (cue && typeof cue.bullet === "number") {
+      const bullets = el.querySelectorAll(".bullet-list li");
+      if (bullets[cue.bullet]) {
+        activeBulletEl = bullets[cue.bullet];
+        activeBulletEl.classList.add("audio-bullet-active");
+      }
+    }
+    if (cue && cue.caption) {
+      captionPill.textContent = cue.caption;
+      captionPill.classList.add("is-visible");
     }
     el.scrollIntoView({ behavior: "smooth", block: "center" });
 
@@ -436,7 +473,7 @@
       playResumeBtn.setAttribute("aria-pressed", "true");
       if (playBtnLabel) playBtnLabel.textContent = "Stop";
       timelineBar.classList.add("is-visible");
-      heroIntroVideo.play().catch(() => {});
+      heroIntroVideo.play().catch(() => { });
       updateTimelineUI();
     });
 
@@ -445,7 +482,7 @@
         const media = activeMedia();
         if (!media) return;
         if (media.paused) {
-          media.play().catch(() => {});
+          media.play().catch(() => { });
         } else {
           media.pause();
         }
@@ -456,6 +493,22 @@
     if (tlStop) {
       tlStop.addEventListener("click", stopHeroIntro);
     }
+
+    timelineBar.querySelectorAll(".audio-jump-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const jumpSec = Number(chip.getAttribute("data-jump")) || 0;
+        if (introPart === 1) {
+          heroIntroVideo.pause();
+          introPart = 2;
+          setVideoVisible(false);
+          setPortraitVisible(false);
+        }
+        lastCueIndex = -1;
+        heroIntroAudio.currentTime = jumpSec;
+        heroIntroAudio.play().catch(() => {});
+        updateTimelineUI();
+      });
+    });
 
     if (tlRange) {
       tlRange.addEventListener("pointerdown", () => { isSeeking = true; });
@@ -486,9 +539,9 @@
       setVideoVisible(false);
       setPortraitVisible(false);
       const firstTarget = document.querySelector(PART2_CUES[0].selector);
-      pointCursorAt(firstTarget);
+      pointCursorAt(firstTarget, PART2_CUES[0]);
       heroIntroAudio.currentTime = 0;
-      heroIntroAudio.play().catch(() => {});
+      heroIntroAudio.play().catch(() => { });
       updateTimelineUI();
     });
 
@@ -502,8 +555,9 @@
       }
       if (idx !== -1 && idx !== lastCueIndex) {
         lastCueIndex = idx;
-        const target = document.querySelector(PART2_CUES[idx].selector);
-        pointCursorAt(target);
+        const cue = PART2_CUES[idx];
+        const target = document.querySelector(cue.selector);
+        pointCursorAt(target, cue);
       }
     });
 
