@@ -275,14 +275,20 @@
     });
   }
 
-  // Play Resume 2-part audio intro (show portrait in Part 1, hide & guide site in Part 2)
+  // Play 2-part intro (Part 1: video with its own audio; Part 2: audio + guided site tour)
   const playResumeBtn = document.getElementById("play-resume-btn");
   const heroPortraitImg = document.getElementById("hero-portrait-img");
+  const heroIntroVideo = document.getElementById("hero-intro-video");
   const heroIntroAudio = document.getElementById("hero-intro-audio");
   const playBtnLabel = playResumeBtn ? playResumeBtn.querySelector("span") : null;
   let introPart = 1;
   let lastCueIndex = -1;
   let activeGuideEl = null;
+  let isSeeking = false;
+
+  function activeMedia() {
+    return introPart === 1 ? heroIntroVideo : heroIntroAudio;
+  }
 
   const guideCursor = document.createElement("div");
   guideCursor.className = "audio-guide-cursor";
@@ -314,13 +320,16 @@
   }
 
   function updateTimelineUI() {
-    if (!heroIntroAudio || !tlRange || !tlTime || !tlPart || !tlToggle) return;
-    const dur = heroIntroAudio.duration || 0;
-    const cur = heroIntroAudio.currentTime || 0;
+    const media = activeMedia();
+    if (!media || !tlRange || !tlTime || !tlPart || !tlToggle) return;
+    const dur = media.duration || 0;
+    const cur = media.currentTime || 0;
     tlPart.textContent = introPart === 1 ? "Part 1 · Intro" : "Part 2 · Tour";
-    tlToggle.textContent = heroIntroAudio.paused ? "▶" : "❚❚";
-    tlRange.max = dur > 0 ? dur : 100;
-    tlRange.value = cur;
+    tlToggle.textContent = media.paused ? "▶" : "❚❚";
+    if (!isSeeking) {
+      tlRange.max = dur > 0 ? dur : 100;
+      tlRange.value = cur;
+    }
     tlTime.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
   }
 
@@ -387,23 +396,33 @@
     heroPortraitImg.style.display = visible ? "" : "none";
   }
 
+  function setVideoVisible(visible) {
+    if (!heroIntroVideo) return;
+    heroIntroVideo.hidden = !visible;
+    heroIntroVideo.style.display = visible ? "block" : "none";
+  }
+
   function stopHeroIntro() {
-    if (!heroIntroAudio || !playResumeBtn) return;
-    heroIntroAudio.pause();
-    heroIntroAudio.currentTime = 0;
+    if (!playResumeBtn) return;
+    if (heroIntroVideo) {
+      heroIntroVideo.pause();
+      heroIntroVideo.currentTime = 0;
+    }
+    if (heroIntroAudio) {
+      heroIntroAudio.pause();
+      heroIntroAudio.currentTime = 0;
+    }
     introPart = 1;
     clearGuideState();
     timelineBar.classList.remove("is-visible");
-    heroIntroAudio.src = "assets/ashish-intro-part1.mp3";
+    setVideoVisible(false);
     setPortraitVisible(true);
     playResumeBtn.setAttribute("aria-pressed", "false");
-    if (playBtnLabel) playBtnLabel.textContent = "Play Resume";
+    if (playBtnLabel) playBtnLabel.textContent = "Play";
     updateTimelineUI();
   }
 
-  if (playResumeBtn && heroIntroAudio) {
-    heroIntroAudio.src = "assets/ashish-intro-part1.mp3";
-
+  if (playResumeBtn && heroIntroVideo && heroIntroAudio) {
     playResumeBtn.addEventListener("click", () => {
       const isPlaying = playResumeBtn.getAttribute("aria-pressed") === "true";
       if (isPlaying) {
@@ -412,21 +431,23 @@
       }
       introPart = 1;
       clearGuideState();
-      heroIntroAudio.src = "assets/ashish-intro-part1.mp3";
-      setPortraitVisible(true);
+      setPortraitVisible(false);
+      setVideoVisible(true);
       playResumeBtn.setAttribute("aria-pressed", "true");
-      if (playBtnLabel) playBtnLabel.textContent = "Stop Audio";
+      if (playBtnLabel) playBtnLabel.textContent = "Stop";
       timelineBar.classList.add("is-visible");
-      heroIntroAudio.play().catch(() => {});
+      heroIntroVideo.play().catch(() => {});
       updateTimelineUI();
     });
 
     if (tlToggle) {
       tlToggle.addEventListener("click", () => {
-        if (heroIntroAudio.paused) {
-          heroIntroAudio.play().catch(() => {});
+        const media = activeMedia();
+        if (!media) return;
+        if (media.paused) {
+          media.play().catch(() => {});
         } else {
-          heroIntroAudio.pause();
+          media.pause();
         }
         updateTimelineUI();
       });
@@ -437,15 +458,39 @@
     }
 
     if (tlRange) {
+      tlRange.addEventListener("pointerdown", () => { isSeeking = true; });
+      tlRange.addEventListener("pointerup", () => { isSeeking = false; });
       tlRange.addEventListener("input", () => {
-        heroIntroAudio.currentTime = Number(tlRange.value) || 0;
+        const media = activeMedia();
+        if (!media) return;
+        media.currentTime = Number(tlRange.value) || 0;
+        tlTime.textContent = `${fmtTime(media.currentTime)} / ${fmtTime(media.duration || 0)}`;
+      });
+      tlRange.addEventListener("change", () => {
+        isSeeking = false;
         updateTimelineUI();
       });
     }
 
-    heroIntroAudio.addEventListener("loadedmetadata", updateTimelineUI);
-    heroIntroAudio.addEventListener("play", updateTimelineUI);
-    heroIntroAudio.addEventListener("pause", updateTimelineUI);
+    [heroIntroVideo, heroIntroAudio].forEach((media) => {
+      media.addEventListener("loadedmetadata", updateTimelineUI);
+      media.addEventListener("play", updateTimelineUI);
+      media.addEventListener("pause", updateTimelineUI);
+    });
+
+    heroIntroVideo.addEventListener("timeupdate", updateTimelineUI);
+
+    heroIntroVideo.addEventListener("ended", () => {
+      introPart = 2;
+      lastCueIndex = 0;
+      setVideoVisible(false);
+      setPortraitVisible(false);
+      const firstTarget = document.querySelector(PART2_CUES[0].selector);
+      pointCursorAt(firstTarget);
+      heroIntroAudio.currentTime = 0;
+      heroIntroAudio.play().catch(() => {});
+      updateTimelineUI();
+    });
 
     heroIntroAudio.addEventListener("timeupdate", () => {
       updateTimelineUI();
@@ -462,19 +507,7 @@
       }
     });
 
-    heroIntroAudio.addEventListener("ended", () => {
-      if (introPart === 1) {
-        introPart = 2;
-        lastCueIndex = 0;
-        setPortraitVisible(false);
-        const firstTarget = document.querySelector(PART2_CUES[0].selector);
-        pointCursorAt(firstTarget);
-        heroIntroAudio.src = "assets/ashish-intro-part2.mp3";
-        heroIntroAudio.play().catch(() => {});
-      } else {
-        stopHeroIntro();
-      }
-    });
+    heroIntroAudio.addEventListener("ended", stopHeroIntro);
   }
 
   document.addEventListener("keydown", (event) => {
